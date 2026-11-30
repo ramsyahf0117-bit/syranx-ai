@@ -816,6 +816,28 @@
 .nav-btn.hot{color:#ffd93b}
 .nav-btn svg{transition:transform .35s cubic-bezier(.34,1.56,.64,1)}
 .nav-btn.hot svg,.nav-btn.active svg{transform:scale(1.12)}
+/* ===== OFFLINE ===== */
+#offline-screen{position:fixed;inset:0;z-index:6000;background:radial-gradient(circle at 74% 6%,#000 0 13%,transparent 14%),#050505;display:none;overflow-y:auto;-webkit-overflow-scrolling:touch}
+#offline-screen.on{display:block;animation:svIn .3s cubic-bezier(.2,1,.3,1)}
+.of-in{min-height:100%;box-sizing:border-box;padding:calc(48px + env(safe-area-inset-top)) 24px calc(28px + env(safe-area-inset-bottom));display:flex;flex-direction:column;align-items:center;text-align:center}
+.of-ic{color:#ffd93b;margin-bottom:14px}
+.of-in h2{font-size:24px;font-weight:600;color:#f1f1f1;margin:0 0 8px}
+.of-in p{font-size:14px;line-height:1.6;color:#a8a8a8;max-width:300px;margin:0 0 26px}
+.of-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;width:100%;max-width:320px;margin-bottom:26px}
+.of-card{display:flex;flex-direction:column;align-items:center;gap:10px;padding:22px 10px 16px;border-radius:24px;background:#0c0c0e;border:1px solid rgba(255,255,255,.22);color:#f1f1f1;-webkit-tap-highlight-color:transparent;transition:transform .25s cubic-bezier(.34,1.56,.64,1),background .2s,border-color .2s}
+.of-card span{width:54px;height:54px;border-radius:50%;border:1px solid rgba(255,217,59,.6);color:#ffd93b;display:flex;align-items:center;justify-content:center}
+.of-card span svg{width:24px;height:24px}
+.of-card em{font-style:normal;font-size:14px;font-weight:600}
+.of-card:active{transform:scale(.95);background:#ffd93b;color:#1a1500}
+.of-card:active span{border-color:#1a1500;color:#1a1500}
+.of-retry{width:100%;max-width:320px}
+.of-skip{margin-top:14px;background:none;border:0;color:#a8a8a8;font-size:14px;padding:10px 18px}
+#off-bar{position:fixed;left:50%;top:calc(10px + env(safe-area-inset-top));transform:translate(-50%,-80px);z-index:5900;display:flex;align-items:center;gap:8px;padding:9px 16px;border-radius:22px;background:#0c0c0e;border:1px solid rgba(255,217,59,.55);color:#ffd93b;font-size:13px;font-weight:600;white-space:nowrap;box-shadow:0 8px 24px rgba(0,0,0,.6);transition:transform .5s cubic-bezier(.2,1.2,.3,1)}
+#off-bar.on{transform:translate(-50%,0)}
+#off-bar i{width:8px;height:8px;border-radius:50%;background:#ffd93b;animation:ofp 1.4s ease-in-out infinite}
+@keyframes ofp{50%{opacity:.25}}
+body.is-offline #game-screen,body.is-offline #board-screen{z-index:6100 !important}
+body.is-offline #perm-gate{display:none !important}
 </style>
 </head>
 <body>
@@ -4836,6 +4858,88 @@ var RAD = (() => {
   return { init };
 })();
 setTimeout(() => { try { RAD.init(); } catch (e) { console.error(e); } }, 0);
+// ================= MODE OFFLINE =================
+var OFF = (() => {
+  let off = false, scr = null, bar = null, bootOff = false, started = false, timer = 0;
+  const E = id => document.getElementById(id);
+  const WIFI = '<svg viewBox="0 0 24 24" width="54" height="54" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2 8.8a15 15 0 0 1 4.2-2.6M22 8.8a15 15 0 0 0-9.4-4.3M5 12.9a10 10 0 0 1 3.2-2M19 12.9a10 10 0 0 0-4.6-2.6M8.5 16.4a5 5 0 0 1 7 0"/><circle cx="12" cy="20" r="1"/><path d="M3 3l18 18"/></svg>';
+  function guest() {
+    try { if (!currentUsername) currentUsername = 'Kamu'; if (!currentUserId) currentUserId = 'guest'; if (!currentUserRole) currentUserRole = 'member'; } catch (e) {}
+  }
+  function cards() {
+    return Array.from(document.querySelectorAll('#games-menu .tool-card')).map(c => ({ label: c.textContent.trim(), icon: (c.querySelector('svg') || { outerHTML: '' }).outerHTML, el: c }));
+  }
+  function build() {
+    if (scr) return;
+    scr = document.createElement('div'); scr.id = 'offline-screen';
+    scr.innerHTML = '<div class="of-in"><div class="of-ic">' + WIFI + '</div><h2>Anda sedang offline</h2><p>Tidak ada koneksi internet. Tenang, kamu tetap bisa main game yang tersedia, tanpa data. Lawannya bot.</p><div class="of-grid" id="of-grid"></div><button class="btn-primary of-retry" id="of-retry">Coba sambungkan lagi</button><button class="of-skip" id="of-close">Tutup</button></div>';
+    document.body.appendChild(scr);
+    bar = document.createElement('button'); bar.id = 'off-bar'; bar.innerHTML = '<i></i>Kamu offline. Main game offline';
+    document.body.appendChild(bar);
+    bar.onclick = () => show();
+    E('of-close').onclick = () => hide();
+    E('of-retry').onclick = async () => { const b = E('of-retry'); b.textContent = 'Memeriksa...'; await check(); b.textContent = 'Coba sambungkan lagi'; if (off) { try { showToast('Masih offline'); } catch (e) {} } };
+  }
+  function fill() {
+    const g = E('of-grid'); if (!g) return; g.innerHTML = '';
+    cards().forEach(c => {
+      const b = document.createElement('button'); b.className = 'of-card'; b.innerHTML = '<span>' + c.icon + '</span><em></em>'; b.querySelector('em').textContent = c.label;
+      b.onclick = () => { guest(); try { SFX.orbitPick(); } catch (e) {} c.el.click(); };
+      g.appendChild(b);
+    });
+    if (!g.children.length) g.innerHTML = '<p class="muted">Game belum tersedia.</p>';
+  }
+  function show() { build(); fill(); scr.classList.add('on'); bar.classList.remove('on'); }
+  function hide() { if (!scr) return; scr.classList.remove('on'); if (off) bar.classList.add('on'); }
+  function setState(v, first) {
+    if (v === off && !first) return; off = v;
+    document.body.classList.toggle('is-offline', v);
+    build();
+    if (v) { if (first) { bootOff = true; show(); } else { bar.classList.add('on'); try { showToast('Kamu offline'); } catch (e) {} } }
+    else {
+      scr.classList.remove('on'); bar.classList.remove('on');
+      if (!first) { try { showToast('Kembali online'); } catch (e) {} if (bootOff) setTimeout(() => location.reload(), 700); }
+    }
+  }
+  async function probe() {
+    if (!navigator.onLine) return false;
+    try {
+      const c = new AbortController(), t = setTimeout(() => c.abort(), 5000);
+      const r = await fetch('manifest.webmanifest?__ping=' + Date.now(), { cache: 'no-store', signal: c.signal });
+      clearTimeout(t); return r.status < 500;
+    } catch (e) { return false; }
+  }
+  async function check() { const ok = await probe(); setState(!ok, !started); started = true; }
+  // sembunyikan bagian "main online" di menu game saat offline
+  function trim(id) {
+    if (!off) return;
+    const body = E(id); if (!body) return;
+    const ors = Array.from(body.querySelectorAll('.g-or')).filter(x => /online/i.test(x.textContent)); if (!ors[0]) return;
+    let n = ors[0], nx; const note = document.createElement('p'); note.className = 'muted'; note.style.cssText = 'text-align:center;font-size:12px'; note.textContent = 'Kamu offline, jadi hanya bisa lawan bot.';
+    ors[0].parentNode.insertBefore(note, ors[0]);
+    while (n) { nx = n.nextSibling; n.remove(); n = nx; if (n === note) break; }
+  }
+  function init() {
+    build();
+    try { if ('serviceWorker' in navigator && /^https?:/.test(location.protocol)) navigator.serviceWorker.register('sw.js').catch(() => {}); } catch (e) {}
+    window.addEventListener('offline', () => setState(true));
+    window.addEventListener('online', () => check());
+    document.addEventListener('visibilitychange', () => { if (!document.hidden) check(); });
+    timer = setInterval(() => { if (!document.hidden) check(); }, 20000);
+    check();
+    if (typeof supabase === 'undefined' && !off) setState(true, true);
+  }
+  return { init, trim, guest, show, isOff: () => off };
+})();
+(function () {
+  const g0 = gameMenu, b0 = bdMenu;
+  gameMenu = function () { g0.apply(this, arguments); OFF.trim('game-body'); };
+  bdMenu = function () { b0.apply(this, arguments); OFF.trim('board-body'); };
+  const og = openGame, ob = openBoard;
+  openGame = function () { OFF.guest(); return og.apply(this, arguments); };
+  openBoard = function () { OFF.guest(); return ob.apply(this, arguments); };
+})();
+setTimeout(() => { try { OFF.init(); } catch (e) { console.error(e); } }, 0);
 let toastT;
 function showToast(msg) { const t = $('toast'); t.textContent = msg; t.classList.add('show'); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('show'), 2600); }
 </script>
