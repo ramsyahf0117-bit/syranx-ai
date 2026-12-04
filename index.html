@@ -5138,8 +5138,9 @@ const RCV = {
   async api(body, tok) {
     let r; try { r = await fetch('/api/recovery', { method: 'POST', headers: Object.assign({ 'Content-Type': 'application/json' }, tok ? { Authorization: 'Bearer ' + tok } : {}), body: JSON.stringify(body) }); } catch (e) { return { error: 'Tidak bisa terhubung ke server' }; }
     if (r.status === 404 && !(r.headers.get('content-type') || '').includes('json')) return { error: 'Fitur ini belum aktif di server' };
-    if (r.status === 503) return { error: 'Fitur ini belum diatur di server' };
-    let j = {}; try { j = await r.json(); } catch (e) {} return r.ok ? j : { error: j.error || 'Gagal' };
+    let j = {}; try { j = await r.json(); } catch (e) {}
+    if (r.status === 503) return { error: 'Server belum punya env: ' + (j.missing || 'SUPABASE_SERVICE_ROLE_KEY') + ' (isi di Vercel lalu Redeploy)' };
+    return r.ok ? j : { error: j.error || 'Gagal' };
   },
   async save(q, a) { const { data } = await supabaseClient.auth.getSession(), tok = data && data.session ? data.session.access_token : ''; return this.api({ action: 'set', question: q, answer: a }, tok); },
   msg(t, ok) { const m = $('rc-msg'); if (m) { m.textContent = t; m.style.color = ok ? '#2e9d4e' : '#e5483d'; } },
@@ -5748,8 +5749,9 @@ var CHB = (() => {
     const { data } = await supabaseClient.auth.getSession(), tok = data && data.session ? data.session.access_token : '';
     let r; try { r = await fetch('/api/devadmin', { method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + tok }, body: JSON.stringify(body) }); } catch (e) { return { error: 'Tidak bisa terhubung ke server' }; }
     if (r.status === 404 && !(r.headers.get('content-type') || '').includes('json')) return { error: 'api/devadmin.js belum dipasang di server' };
-    if (r.status === 503) return { error: 'SUPABASE_SERVICE_ROLE_KEY belum diatur di server' };
-    let j = {}; try { j = await r.json(); } catch (e) {} return r.ok ? j : { error: j.error || 'Gagal' };
+    let j = {}; try { j = await r.json(); } catch (e) {}
+    if (r.status === 503) return { error: 'Server belum punya env: ' + (j.missing || 'SUPABASE_SERVICE_ROLE_KEY') + ' (isi di Vercel lalu Redeploy)' };
+    return r.ok ? j : { error: j.error || 'Gagal' };
   }
   async function aSearch() {
     const q = ($('ch-aq').value || '').trim().replace(/[%_,()]/g, ''), res = $('ch-ares'); if (!q) { res.textContent = 'Ketik username dulu'; return; }
