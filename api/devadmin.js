@@ -1,14 +1,15 @@
 // Vercel serverless: aksi admin khusus role developer (reset password / hapus akun).
 // Env wajib: SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY.
-const URL_ = (process.env.SUPABASE_URL || process.env.NEXT_PUBLIC_SUPABASE_URL || '').replace(/\/$/, '');
-const KEY = process.env.SUPABASE_SERVICE_ROLE_KEY || '';
+const KEY = process.env.SUPABASE_SERVICE_ROLE_KEY || process.env.SUPABASE_SERVICE_KEY || process.env.SERVICE_ROLE_KEY || process.env.SUPABASE_SECRET_KEY || '';
+const URL_ = (process.env.SUPABASE_URL || process.env.NEXT_PUBLIC_SUPABASE_URL || (() => { try { const ref = JSON.parse(Buffer.from(KEY.split('.')[1], 'base64').toString()).ref; return ref ? 'https://' + ref + '.supabase.co' : ''; } catch (e) { return ''; } })()).replace(/\/$/, '');
+const missing = () => [!KEY && 'SUPABASE_SERVICE_ROLE_KEY', !URL_ && 'SUPABASE_URL'].filter(Boolean).join(' + ');
 const H = { apikey: KEY, Authorization: 'Bearer ' + KEY, 'Content-Type': 'application/json' };
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 async function rest(path, opt) { const r = await fetch(URL_ + path, Object.assign({ headers: H }, opt)); const t = await r.text(); let j = null; try { j = t ? JSON.parse(t) : null; } catch (e) {} return { ok: r.ok, j }; }
 module.exports = async (req, res) => {
   res.setHeader('Cache-Control', 'no-store');
   if (req.method !== 'POST') return res.status(405).json({ error: 'method' });
-  if (!URL_ || !KEY) return res.status(503).json({ error: 'not_configured' });
+  if (!URL_ || !KEY) return res.status(503).json({ error: 'not_configured', missing: missing() });
   const b = typeof req.body === 'string' ? (() => { try { return JSON.parse(req.body); } catch (e) { return {}; } })() : (req.body || {});
   try {
     const tok = String(req.headers.authorization || '').replace(/^Bearer /, '');
