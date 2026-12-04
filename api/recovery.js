@@ -1,8 +1,9 @@
 // Vercel serverless: pemulihan password tanpa email (pertanyaan keamanan).
 // Env wajib: SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY (jangan pernah ditaruh di HTML).
 const crypto = require('crypto');
-const URL_ = (process.env.SUPABASE_URL || process.env.NEXT_PUBLIC_SUPABASE_URL || '').replace(/\/$/, '');
-const KEY = process.env.SUPABASE_SERVICE_ROLE_KEY || '';
+const KEY = process.env.SUPABASE_SERVICE_ROLE_KEY || process.env.SUPABASE_SERVICE_KEY || process.env.SERVICE_ROLE_KEY || process.env.SUPABASE_SECRET_KEY || '';
+const URL_ = (process.env.SUPABASE_URL || process.env.NEXT_PUBLIC_SUPABASE_URL || (() => { try { const ref = JSON.parse(Buffer.from(KEY.split('.')[1], 'base64').toString()).ref; return ref ? 'https://' + ref + '.supabase.co' : ''; } catch (e) { return ''; } })()).replace(/\/$/, '');
+const missing = () => [!KEY && 'SUPABASE_SERVICE_ROLE_KEY', !URL_ && 'SUPABASE_URL'].filter(Boolean).join(' + ');
 const H = { apikey: KEY, Authorization: 'Bearer ' + KEY, 'Content-Type': 'application/json' };
 const norm = s => String(s || '').toLowerCase().trim().replace(/\s+/g, ' ');
 const hash = (a, salt) => crypto.scryptSync(norm(a), salt, 32).toString('hex');
@@ -15,7 +16,7 @@ async function uidOf(username) {
 module.exports = async (req, res) => {
   res.setHeader('Cache-Control', 'no-store');
   if (req.method !== 'POST') return res.status(405).json({ error: 'method' });
-  if (!URL_ || !KEY) return res.status(503).json({ error: 'not_configured' });
+  if (!URL_ || !KEY) return res.status(503).json({ error: 'not_configured', missing: missing() });
   const b = typeof req.body === 'string' ? (() => { try { return JSON.parse(req.body); } catch (e) { return {}; } })() : (req.body || {});
   const NF = { error: 'Username tidak ditemukan atau belum mengatur pemulihan' };
   try {
