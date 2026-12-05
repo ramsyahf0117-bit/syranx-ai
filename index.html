@@ -1292,6 +1292,21 @@ body.ay-on #ch-ball .ch-in,body.ay-on #ch-ball .ch-in::before{animation:none}
 #ch-panel.dragging{opacity:.92}
 #ch-panel.min #ch-tabs,#ch-panel.min #ch-note,#ch-panel.min #ch-body{display:none}
 #ch-panel.min{padding:8px 12px;width:min(230px,calc(100vw - 16px))}
+.g-reply{display:flex;align-items:center;gap:8px;margin:0 4px 6px;padding:6px 8px 6px 10px;border:2px solid #0b1020;border-left-width:5px;border-radius:12px;background:#eef2ff;color:#0b1020;font-size:12px}
+.g-reply[hidden],.g-ment[hidden]{display:none}
+.g-reply div{flex:1;min-width:0}.g-reply b{display:block;font-size:12px;color:#2557f5}
+.g-reply span{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;opacity:.8}
+.g-reply button{width:26px;height:26px;border:2px solid #0b1020;border-radius:9px;background:#fff;font-size:15px;line-height:1;padding:0;color:#0b1020}
+.g-ment{display:flex;flex-wrap:wrap;gap:6px;margin:0 4px 6px}
+.g-ment button{border:2px solid #0b1020;border-radius:999px;background:#fff;color:#0b1020;font:inherit;font-weight:800;font-size:12px;padding:5px 11px;box-shadow:2px 2px 0 #0b1020}
+.g-quote{margin:0 0 6px;padding:4px 8px;border-left:4px solid currentColor;border-radius:6px;background:rgba(11,16,32,.08);font-size:12px;opacity:.9}
+.g-quote b{display:block;font-size:11px}.g-quote span{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:60vw}
+.user .g-quote{background:rgba(255,255,255,.22)}
+.g-mention{font-weight:900;color:#2557f5;background:rgba(37,87,245,.12);border-radius:6px;padding:0 3px}
+.user .g-mention{color:#fff;background:rgba(255,255,255,.25)}
+.g-mention.me{background:#ffd93b;color:#0b1020}
+.g-nm{cursor:pointer}
+.row.g-hl .bubble{outline:3px solid #ffd93b}
 /* ===== JAM DINDING ===== */
 .clk-wrap{width:min(280px,74vw);aspect-ratio:1;margin:4px auto 16px;border-radius:50%;box-shadow:6px 6px 0 #0b1020}
 .clk-face{display:block;width:100%;height:100%}
@@ -1729,8 +1744,8 @@ select.glass-input{appearance:auto}
       <div class="view-body">
         <div id="story-strip" class="story-strip"></div>
         <div id="global-chat-area" class="chat-area"></div>
-        <div class="input-wrap"><div class="input-row">
-          <input type="text" id="global-prompt" placeholder="Ketik pesan global..." maxlength="500">
+        <div class="input-wrap"><div id="g-reply" class="g-reply" hidden></div><div id="g-ment" class="g-ment" hidden></div><div class="input-row">
+          <input type="text" id="global-prompt" placeholder="Ketuk pesan untuk balas, @ untuk tag" maxlength="500" autocomplete="off">
           <button class="send-btn" onclick="kirimGlobal()" aria-label="Kirim">
             <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
           </button>
@@ -1849,6 +1864,13 @@ window.addEventListener('DOMContentLoaded', async () => {
   $('prompt').addEventListener('input', function () { this.style.height = 'auto'; this.style.height = Math.min(this.scrollHeight, 120) + 'px'; });
   $('prompt').addEventListener('keydown', e => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); kirim(); } });
   $('global-prompt').addEventListener('keydown', e => { if (e.key === 'Enter') kirimGlobal(); });
+  $('global-prompt').addEventListener('input', gSuggest);
+  $('global-chat-area').addEventListener('click', e => {
+    const nm = e.target.closest('.g-nm'); if (nm) { gTag(nm.dataset.tag); return; }
+    if (window.getSelection && String(window.getSelection())) return;
+    const row = e.target.closest('.row'); if (!row || !row.dataset.u && !row.classList.contains('user')) return;
+    gSetReply(row.classList.contains('user') ? (currentUsername || 'Aku') : row.dataset.u, row.dataset.t || '');
+  });
   $('dm-prompt').addEventListener('keydown', e => { if (e.key === 'Enter') kirimDM(); });
   $('dm-search').addEventListener('keydown', e => { if (e.key === 'Enter') searchUser(); });
   $('login-pass').addEventListener('keydown', e => { if (e.key === 'Enter') login(); });
@@ -2153,20 +2175,57 @@ function bubbleRow(isMe, name, role, text) {
   return row;
 }
 
-var globalSig = '';
+var globalSig = '', globalSeen = null, gUsers = new Set(), GREPLY = null;
+const G_RE = /^⟦r:([^:⟧]{1,24}):([^⟧]{0,80})⟧\n?/;
+function gParse(t) { t = String(t || ''); const m = G_RE.exec(t); return m ? { rn: m[1], rs: m[2], body: t.slice(m[0].length) } : { rn: '', rs: '', body: t }; }
+function gMentions(parent, text) {
+  const re = /@([A-Za-z0-9_.-]{3,20})/g; let i = 0, m; const me = String(currentUsername || '').toLowerCase();
+  while ((m = re.exec(text))) { if (m.index > i) parent.appendChild(document.createTextNode(text.slice(i, m.index))); const sp = document.createElement('span'); sp.className = 'g-mention' + (m[1].toLowerCase() === me ? ' me' : ''); sp.textContent = '@' + m[1]; parent.appendChild(sp); i = m.index + m[0].length; }
+  if (i < text.length) parent.appendChild(document.createTextNode(text.slice(i)));
+}
+function gBubble(m) {
+  const isMe = m.user_id === currentUserId, p = gParse(m.text);
+  const row = document.createElement('div'); row.className = 'row ' + (isMe ? 'user' : 'other'); row.dataset.u = m.username || ''; row.dataset.t = p.body.slice(0, 80);
+  if (!isMe && new RegExp('@' + String(currentUsername || '').replace(/[^\w.-]/g, '') + '\\b', 'i').test(p.body)) row.classList.add('g-hl');
+  const wrap = document.createElement('div'); wrap.className = 'bubble-wrap'; const b = document.createElement('div'); b.className = 'bubble';
+  if (!isMe && m.username) {
+    const mt = document.createElement('div'); mt.className = 'meta g-nm'; mt.dataset.tag = m.username; mt.append(document.createTextNode(m.username));
+    if (m.role) { const rb = document.createElement('span'); rb.className = `role-badge role-${safeRole(m.role)}`; rb.style.fontSize = '9px'; rb.textContent = safeRole(m.role).toUpperCase(); mt.append(rb); }
+    b.appendChild(mt);
+  }
+  if (p.rn) { const q = document.createElement('div'); q.className = 'g-quote'; const qb = document.createElement('b'); qb.textContent = '↩ ' + p.rn; const qs = document.createElement('span'); qs.textContent = p.rs; q.append(qb, qs); b.appendChild(q); }
+  gMentions(b, p.body); wrap.appendChild(b); row.appendChild(wrap); return row;
+}
+function gSetReply(name, snip) { GREPLY = { n: String(name).slice(0, 24), s: String(snip).replace(/[⟦⟧\n:]+/g, ' ').slice(0, 60) }; const r = $('g-reply'); r.hidden = false; r.innerHTML = '<div><b></b><span></span></div><button aria-label="Batal balas">&times;</button>'; r.querySelector('b').textContent = 'Membalas ' + GREPLY.n; r.querySelector('span').textContent = GREPLY.s || '...'; r.querySelector('button').onclick = gClearReply; $('global-prompt').focus(); }
+function gClearReply() { GREPLY = null; const r = $('g-reply'); if (r) { r.hidden = true; r.innerHTML = ''; } }
+function gTag(name) { const i = $('global-prompt'); i.value = i.value.replace(/@[\w.-]*$/, '') + (i.value && !/\s$/.test(i.value) && !/@[\w.-]*$/.test(i.value) ? ' ' : '') + '@' + name + ' '; i.focus(); const h = $('g-ment'); h.hidden = true; }
+var gMentT = 0;
+function gSuggest() {
+  const i = $('global-prompt'), h = $('g-ment'), m = /(?:^|\s)@([\w.-]{0,20})$/.exec(i.value.slice(0, i.selectionStart == null ? i.value.length : i.selectionStart));
+  if (!m) { h.hidden = true; return; }
+  const q = m[1].toLowerCase(), pool = new Set(gUsers); try { myContacts.forEach(u => pool.add(u.username)); } catch (e) {} pool.delete(currentUsername);
+  const list = [...pool].filter(n => n.toLowerCase().startsWith(q)).slice(0, 5);
+  const draw = l => { h.innerHTML = ''; l.forEach(n => { const b = document.createElement('button'); b.textContent = '@' + n; b.onpointerdown = e => { e.preventDefault(); gTag(n); }; h.appendChild(b); }); h.hidden = !l.length; };
+  draw(list);
+  if (q.length >= 2 && list.length < 3) { clearTimeout(gMentT); gMentT = setTimeout(async () => { const r = await supabaseClient.from('profiles').select('username').ilike('username', q.replace(/[%_,()]/g, '') + '%').limit(5); if (r.data) { r.data.forEach(u => { if (u.username !== currentUsername) pool.add(u.username); }); draw([...pool].filter(n => n.toLowerCase().startsWith(q)).slice(0, 5)); } }, 250); }
+}
 async function loadGlobal(scroll) {
   const area = $('global-chat-area');
   const { data, error } = await supabaseClient.from('global_chat').select('*').gte('created_at', new Date(Date.now() - 864e5).toISOString()).order('created_at', { ascending: false }).limit(40);
   if (!error && STAFF.includes(currentUserRole) && Date.now() - (loadGlobal.pr || 0) > 6e5) { loadGlobal.pr = Date.now(); try { supabaseClient.from('global_chat').delete().lt('created_at', new Date(Date.now() - 864e5).toISOString()).then(() => {}, () => {}); } catch (e) {} }
   if (error) { if (scroll) area.innerHTML = `<p style="text-align:center;color:#ef4444">${esc(error.message)}</p>`; return; }
   const rows = data.slice().reverse(), last = rows[rows.length - 1];
-  const sig = rows.length + ':' + (last ? (last.id != null ? last.id : last.created_at) : '');
+  rows.forEach(m => { if (m.username) gUsers.add(m.username); });
+  const key = m => m.id != null ? m.id : m.created_at + m.user_id;
+  if (globalSeen) { const me = String(currentUsername || '').toLowerCase(); rows.forEach(m => { if (!globalSeen.has(key(m)) && m.user_id !== currentUserId && gParse(m.text).body.toLowerCase().includes('@' + me)) { showToast(m.username + ' menyebutmu di Global'); try { navigator.vibrate && navigator.vibrate(20); } catch (e) {} } }); }
+  globalSeen = new Set(rows.map(key));
+  const sig = rows.length + ':' + (last ? key(last) : '');
   if (!scroll && sig === globalSig) return;
   globalSig = sig;
   if (!rows.length) { area.innerHTML = '<p style="text-align:center;color:var(--text-2)">Belum ada pesan. Mulai obrolan!</p>'; return; }
   const nearBottom = area.scrollHeight - area.scrollTop - area.clientHeight < 80;
   const frag = document.createDocumentFragment();
-  rows.forEach(m => frag.appendChild(bubbleRow(m.user_id === currentUserId, m.username, m.role, m.text)));
+  rows.forEach(m => frag.appendChild(gBubble(m)));
   area.replaceChildren(frag);
   if (scroll || nearBottom) area.scrollTop = area.scrollHeight;
 }
@@ -2175,8 +2234,9 @@ function closeGlobalChat() { clearInterval(globalTimer); globalTimer = null; }
 async function kirimGlobal() {
   const input = $('global-prompt'); const text = input.value.trim();
   if (!text) return; input.value = '';
-  const { error } = await supabaseClient.from('global_chat').insert([{ user_id: currentUserId, username: currentUsername, role: currentUserRole, text }]);
-  if (error) { showToast('Gagal kirim: ' + error.message); input.value = text; return; }
+  const rp = GREPLY, full = (rp ? '\u27e6r:' + rp.n + ':' + rp.s + '\u27e7\n' : '') + text; gClearReply(); $('g-ment').hidden = true;
+  const { error } = await supabaseClient.from('global_chat').insert([{ user_id: currentUserId, username: currentUsername, role: currentUserRole, text: full }]);
+  if (error) { showToast('Gagal kirim: ' + error.message); input.value = text; if (rp) gSetReply(rp.n, rp.s); return; }
   loadGlobal(true);
 }
 
