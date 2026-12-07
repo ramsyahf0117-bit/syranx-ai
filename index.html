@@ -1345,25 +1345,29 @@ select.glass-input{appearance:auto}
   #tf-screen .tf-ib { width:40px; height:40px; border-radius:50%; border:1px solid rgba(255,255,255,.35); background:rgba(0,0,0,.45); color:#fff; display:flex; align-items:center; justify-content:center; padding:0; flex:none; box-shadow:none; font-size:18px; }
   #tf-screen #tf-q { flex:1; min-width:0; height:40px; border-radius:20px; border:1px solid rgba(255,255,255,.35); background:rgba(0,0,0,.45); color:#fff; padding:0 14px; font-size:14px; box-shadow:none; outline:none; }
   #tf-screen #tf-q::placeholder { color:rgba(255,255,255,.6); }
-  #tf-screen .tf-list { position:absolute; inset:0; overflow-y:scroll; scroll-snap-type:y mandatory; overscroll-behavior:contain; scrollbar-width:none; }
+  #tf-screen .tf-list { position:absolute; inset:0; overflow-y:scroll; scroll-snap-type:y mandatory; overscroll-behavior:contain; scrollbar-width:none; touch-action:pan-y; -webkit-overflow-scrolling:touch; }
   #tf-screen .tf-list::-webkit-scrollbar { display:none; }
-  #tf-screen .tf-item { position:relative; height:100%; scroll-snap-align:start; scroll-snap-stop:always; background:#000; overflow:hidden; }
-  #tf-screen .tf-poster { position:absolute; inset:-10%; background-size:cover; background-position:center; filter:blur(22px) brightness(.45); }
-  #tf-screen .tf-item video { position:absolute; inset:0; width:100%; height:100%; object-fit:contain; background:transparent; }
-  #tf-screen .tf-item video.cv { object-fit:cover; }
-  #tf-screen .tf-info { position:absolute; left:14px; right:82px; bottom:calc(22px + env(safe-area-inset-bottom)); z-index:3; text-shadow:0 1px 6px rgba(0,0,0,.85); pointer-events:none; }
+  #tf-screen .tf-item { position:relative; height:100%; scroll-snap-align:start; scroll-snap-stop:always; background:#000; overflow:hidden; contain:layout paint style; }
+  #tf-screen .tf-cover { position:absolute; inset:0; width:100%; height:100%; object-fit:contain; opacity:.9; }
+  #tf-screen #tf-v { position:absolute; inset:0; width:100%; height:100%; object-fit:contain; background:transparent; }
+  #tf-screen #tf-v.cv { object-fit:cover; }
+  #tf-screen .tf-spin { position:absolute; left:50%; top:50%; width:34px; height:34px; margin:-17px 0 0 -17px; border:3px solid rgba(255,255,255,.3); border-top-color:#fff; border-radius:50%; display:none; z-index:2; pointer-events:none; animation:tfspin .8s linear infinite; }
+  #tf-screen .tf-item.buf .tf-spin { display:block; }
+  @keyframes tfspin { to { transform:rotate(360deg); } }
+  #tf-screen .tf-info { position:absolute; left:14px; right:82px; bottom:calc(22px + env(safe-area-inset-bottom)); z-index:3; text-shadow:0 1px 3px rgba(0,0,0,.9); pointer-events:none; }
   #tf-screen .tf-info b { display:block; font-size:15px; margin-bottom:4px; }
   #tf-screen .tf-info p { margin:0; font-size:13px; line-height:1.4; display:-webkit-box; -webkit-line-clamp:3; -webkit-box-orient:vertical; overflow:hidden; }
   #tf-screen .tf-rail { position:absolute; right:10px; bottom:calc(46px + env(safe-area-inset-bottom)); z-index:3; display:flex; flex-direction:column; gap:18px; align-items:center; }
-  #tf-screen .tf-act { display:flex; flex-direction:column; align-items:center; gap:4px; border:0; background:none; color:#fff; font-size:11px; font-weight:700; padding:0; box-shadow:none; text-shadow:0 1px 4px rgba(0,0,0,.85); }
+  #tf-screen .tf-act { display:flex; flex-direction:column; align-items:center; gap:4px; border:0; background:none; color:#fff; font-size:11px; font-weight:700; padding:0; box-shadow:none; }
   #tf-screen .tf-act i { width:48px; height:48px; border-radius:50%; background:rgba(0,0,0,.5); border:1px solid rgba(255,255,255,.3); display:flex; align-items:center; justify-content:center; font-style:normal; }
   #tf-screen .tf-bar { position:absolute; left:0; right:0; bottom:0; height:3px; background:rgba(255,255,255,.2); z-index:4; pointer-events:none; }
-  #tf-screen .tf-bar span { display:block; height:100%; width:0; background:#fff; }
+  #tf-screen .tf-bar span { display:block; height:100%; width:100%; background:#fff; transform:scaleX(0); transform-origin:left; will-change:transform; }
   #tf-screen .tf-pause { position:absolute; left:50%; top:50%; width:68px; height:68px; margin:-34px 0 0 -34px; border-radius:50%; background:rgba(0,0,0,.5); display:none; align-items:center; justify-content:center; z-index:2; pointer-events:none; }
   #tf-screen .tf-item.paused .tf-pause { display:flex; }
   #tf-screen .tf-empty { position:absolute; inset:0; display:none; flex-direction:column; gap:14px; align-items:center; justify-content:center; text-align:center; padding:30px; z-index:4; font-size:14px; line-height:1.5; color:rgba(255,255,255,.88); pointer-events:none; }
   #tf-screen .tf-empty.on { display:flex; }
   #tf-screen .tf-empty button { pointer-events:auto; border:1px solid #fff; background:none; color:#fff; border-radius:22px; padding:10px 22px; font-weight:700; box-shadow:none; }
+  body.tf-on #ch-ball { display:none !important; }
   .tt-player { width:100%; max-height:62vh; border-radius:14px; background:#000; display:block; }
   .tt-acts { display:flex; flex-direction:column; gap:8px; }
   .tt-acts .btn-primary, .tt-acts .mini-btn { margin:0; width:100%; text-align:center; }
@@ -6875,9 +6879,11 @@ const TTD = {
 };
 
 // ---------- feed TikTok (tonton, scroll, salin link, unduh) ----------
+// Satu elemen <video> dipindah ke slide aktif: hemat decoder (tidak patah) dan suara tidak diblokir saat ganti video.
 const TTF = {
   base: 'https://www.tikwm.com/api/', region: 'ID',
-  items: [], seen: new Set(), mode: 'trend', q: '', cursor: 0, more: true, loading: false, last: 0, idx: 0, muted: false, io: null, tok: 0, inited: false,
+  SILENT: 'data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEARKwAAIhYAQACABAAZGF0YQAAAAA=',
+  items: [], seen: new Set(), mode: 'trend', q: '', cursor: 0, more: true, loading: false, last: 0, idx: -1, muted: false, blocked: false, io: null, tok: 0, inited: false, v: null, bar: null, pt: 0, pend: 0,
   ICON: {
     on: '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5L6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 010 7"/><path d="M18.5 5.5a9 9 0 010 13"/></svg>',
     off: '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5L6 9H3v6h3l5 4z"/><path d="M22 9l-6 6"/><path d="M16 9l6 6"/></svg>',
@@ -6885,22 +6891,43 @@ const TTF = {
     dl: '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11"/><path d="M7 11l5 5 5-5"/><path d="M5 20h14"/></svg>',
     play: '<svg viewBox="0 0 24 24" width="30" height="30" fill="#fff"><polygon points="7 4 20 12 7 20"/></svg>'
   },
-  open() {
-    openOverlay('tf-screen');
-    if (!this.inited) { this.inited = true; this.snd(); document.addEventListener('visibilitychange', () => { if (!$('tf-screen').classList.contains('show')) return; document.hidden ? this.pauseAll() : this.activate(this.idx); }); }
-    if (!this.items.length) this.reset(); else this.activate(this.idx);
+  init() {
+    this.inited = true;
+    const v = this.v = document.createElement('video'); v.id = 'tf-v'; v.playsInline = true; v.preload = 'auto';
+    ['playsinline', 'disablepictureinpicture', 'disableremoteplayback'].forEach(a => v.setAttribute(a, ''));
+    v.addEventListener('loadedmetadata', () => v.classList.toggle('cv', !!v.videoWidth && v.videoHeight / v.videoWidth >= 1.5));
+    v.addEventListener('timeupdate', () => { if (this.bar && v.duration) this.bar.style.transform = 'scaleX(' + (v.currentTime / v.duration).toFixed(3) + ')'; });
+    ['waiting', 'stalled'].forEach(e => v.addEventListener(e, () => this.buf(true)));
+    ['playing', 'canplay'].forEach(e => v.addEventListener(e, () => this.buf(false)));
+    v.addEventListener('error', () => { const u = v.getAttribute('src'); if (u && u.indexOf('data:') !== 0) { this.buf(false); showToast('Video ini tidak bisa diputar, geser ke berikutnya'); } });
+    $('tf-list').addEventListener('pointerup', () => this.gesture());
+    document.addEventListener('visibilitychange', () => { if (!$('tf-screen').classList.contains('show')) return; if (document.hidden) v.pause(); else this.resume(); });
   },
-  close() { this.pauseAll(); closeOverlay('tf-screen'); },
-  snd() { const b = $('tf-snd'); if (b) b.innerHTML = this.muted ? this.ICON.off : this.ICON.on; },
-  toggleMute() { this.muted = !this.muted; this.snd(); const v = this.vid(this.idx); if (v) { v.muted = this.muted; if (v.paused) this.play(v); } },
-  vid(i) { const el = $('tf-list').children[i]; return el ? el.querySelector('video') : null; },
+  // sentuhan pengguna = izin suara. Dipakai membuka kunci elemen video dan menyalakan suara yang tadinya diblokir.
+  gesture() { if (this.blocked && !this.muted && this.v) { this.v.muted = false; this.blocked = false; this.ub = Date.now(); this.snd(); } },
+  unlock() { const v = this.v; try { v.loop = false; v.muted = false; v.src = this.SILENT; const p = v.play(); if (p && p.catch) p.catch(() => {}); } catch (e) {} },
+  open() {
+    if (!this.inited) this.init();
+    openOverlay('tf-screen'); document.body.classList.add('tf-on'); $('app').style.visibility = 'hidden';
+    this.snd(); this.unlock();
+    if (!this.items.length) this.reset(); else this.resume();
+  },
+  close() { if (this.v) this.v.pause(); closeOverlay('tf-screen'); document.body.classList.remove('tf-on'); $('app').style.visibility = ''; },
+  resume() { const sl = $('tf-list').children[this.idx]; if (sl && this.v && this.v.parentNode === sl) { sl.classList.remove('paused'); this.play(); } else if (this.idx >= 0) this.activate(this.idx, true); },
+  snd() { const b = $('tf-snd'); if (b) b.innerHTML = (this.muted || this.blocked) ? this.ICON.off : this.ICON.on; },
+  toggleMute() {
+    if (this.blocked) { this.blocked = false; this.muted = false; } else this.muted = !this.muted;
+    this.snd(); if (this.v) { this.v.muted = this.muted; if (this.v.paused && this.v.getAttribute('src')) this.play(); }
+  },
+  buf(on) { const sl = this.v && this.v.parentNode; if (sl && sl.classList) sl.classList.toggle('buf', !!on); },
   say(msg, retry) { const e = $('tf-empty'); if (!msg) { e.className = 'tf-empty'; e.innerHTML = ''; return; } e.className = 'tf-empty on'; e.innerHTML = '<span>' + esc(msg) + '</span>' + (retry ? '<button onclick="TTF.retry()">Coba lagi</button>' : ''); },
   retry() { this.say(''); this.more = true; this.load(); },
-  search() { const q = ($('tf-q').value || '').trim(); $('tf-q').blur(); this.q = q; this.mode = q ? 'search' : 'trend'; this.reset(); },
+  search() { const q = ($('tf-q').value || '').trim(); $('tf-q').blur(); this.q = q; this.mode = q ? 'search' : 'trend'; this.unlock(); this.reset(); },
   reset() {
-    this.pauseAll(); this.tok++; this.items = []; this.seen = new Set(); this.cursor = 0; this.more = true; this.loading = false; this.idx = 0;
+    const v = this.v; v.pause(); v.removeAttribute('src'); v.remove(); try { v.load(); } catch (e) {}
+    this.tok++; clearTimeout(this.pt); this.items = []; this.seen = new Set(); this.cursor = 0; this.more = true; this.loading = false; this.idx = -1; this.bar = null; this.blocked = false; this.snd();
     if (this.io) this.io.disconnect(); $('tf-list').innerHTML = ''; $('tf-list').scrollTop = 0;
-    this.io = new IntersectionObserver(es => { es.forEach(e => { if (e.isIntersecting && e.intersectionRatio >= 0.6) this.activate(+e.target.dataset.i); }); }, { root: $('tf-list'), threshold: [0.6] });
+    this.io = new IntersectionObserver(es => { es.forEach(e => { if (e.isIntersecting && e.intersectionRatio >= 0.6) { this.pend = +e.target.dataset.i; clearTimeout(this.pt); this.pt = setTimeout(() => this.activate(this.pend), 130); } }); }, { root: $('tf-list'), threshold: [0.6] });
     this.load();
   },
   norm(v) {
@@ -6911,69 +6938,84 @@ const TTF = {
     return { id, play, hd: TTD.safe(TTD.abs(v.hdplay)), cover: TTD.safe(TTD.abs(v.cover || v.origin_cover)), title: String(v.title || ''), user: String(au.unique_id || ''), nick: String(au.nickname || '') };
   },
   link(it) { return 'https://www.tiktok.com/@' + (it.user || '') + '/video/' + it.id; },
+  sleep(ms) { return new Promise(r => setTimeout(r, ms)); },
+  async req() {
+    const sr = this.mode === 'search', ep = this.base + (sr ? 'feed/search' : 'feed/list');
+    const qs = sr ? 'keywords=' + encodeURIComponent(this.q) + '&count=12&cursor=' + this.cursor : 'region=' + this.region + '&count=12&hd=1';
+    let j = await (await fetch(ep + '?' + qs)).json();
+    if (sr && j.code !== 0) { // cadangan: POST form (batas tikwm 1 permintaan per detik)
+      await this.sleep(1200);
+      try { j = await (await fetch(ep, { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded; charset=UTF-8' }, body: qs })).json(); } catch (e) {}
+    }
+    return j;
+  },
   async load() {
     if (this.loading || !this.more) return;
-    this.loading = true; const tok = this.tok; if (!this.items.length) this.say('Memuat video...');
+    this.loading = true; const tok = this.tok, sr = this.mode === 'search'; if (!this.items.length) this.say(sr ? 'Mencari video...' : 'Memuat video...');
+    let why = '';
     try {
-      let added = 0;
-      for (let t = 0; t < 3 && !added; t++) {
-        const wait = 1100 - (Date.now() - this.last); if (wait > 0) await new Promise(r => setTimeout(r, wait));
+      let added = 0, empty = false;
+      for (let t = 0; t < 3 && !added && !empty; t++) {
+        const wait = 1200 - (Date.now() - this.last); if (wait > 0) await this.sleep(wait);
         if (tok !== this.tok) return; this.last = Date.now();
-        const url = this.mode === 'search' ? this.base + 'feed/search?keywords=' + encodeURIComponent(this.q) + '&count=12&cursor=' + this.cursor + '&hd=1' : this.base + 'feed/list?region=' + this.region + '&count=12&hd=1';
-        const r = await fetch(url), j = await r.json();
+        let j; try { j = await this.req(); } catch (e) { why = 'koneksi ke layanan gagal'; continue; }
         if (tok !== this.tok) return;
-        if (j.code !== 0 || !j.data) throw new Error(j.msg || 'gagal');
+        if (!j || j.code !== 0 || !j.data) { why = (j && j.msg) ? String(j.msg).slice(0, 80) : 'layanan menolak permintaan'; continue; }
+        why = '';
         const arr = Array.isArray(j.data) ? j.data : (j.data.videos || []);
-        if (this.mode === 'search') { this.cursor = j.data.cursor != null ? j.data.cursor : this.cursor + arr.length; this.more = j.data.hasMore !== false && arr.length > 0; }
+        if (sr) { this.cursor = j.data.cursor != null ? j.data.cursor : this.cursor + arr.length; this.more = j.data.hasMore !== false && arr.length > 0; if (!arr.length) empty = true; }
         const fresh = arr.map(v => this.norm(v)).filter(x => x && !this.seen.has(x.id));
         fresh.forEach(x => this.seen.add(x.id)); added = fresh.length; if (added) this.append(fresh);
-        if (this.mode === 'search' && !this.more) break;
       }
-      if (!this.items.length) this.say(this.mode === 'search' ? 'Tidak ada hasil untuk "' + this.q + '".' : 'Belum ada video yang bisa dimuat.', true); else this.say('');
-    } catch (e) {
-      if (tok === this.tok) { if (!this.items.length) this.say('Feed TikTok tidak bisa dimuat. Layanan pihak ketiga mungkin sedang sibuk atau diblokir.', true); else showToast('Gagal memuat video berikutnya'); }
-    } finally { if (tok === this.tok) this.loading = false; }
+      if (this.items.length) this.say('');
+      else if (why) this.say((sr ? 'Pencarian gagal: ' : 'Feed gagal dimuat: ') + why + '.', true);
+      else this.say(sr ? 'Tidak ada hasil untuk "' + this.q + '".' : 'Belum ada video yang bisa dimuat.', true);
+    } catch (e) { if (tok === this.tok && !this.items.length) this.say('Feed TikTok tidak bisa dimuat.', true); }
+    finally { if (tok === this.tok) this.loading = false; }
   },
   append(arr) {
     const list = $('tf-list');
     arr.forEach(it => {
       const i = this.items.length; this.items.push(it);
       const d = document.createElement('div'); d.className = 'tf-item'; d.dataset.i = i;
-      d.innerHTML = '<div class="tf-poster"></div><video playsinline loop preload="none"></video><div class="tf-pause">' + this.ICON.play + '</div>' +
+      d.innerHTML = '<img class="tf-cover" alt="" decoding="async"><div class="tf-spin"></div><div class="tf-pause">' + this.ICON.play + '</div>' +
         '<div class="tf-info"><b>@' + esc(it.user || it.nick || 'tiktok') + '</b><p>' + esc(it.title) + '</p></div>' +
         '<div class="tf-rail"><button class="tf-act" data-a="copy" aria-label="Salin link"><i>' + this.ICON.copy + '</i>Salin</button><button class="tf-act" data-a="dl" aria-label="Unduh"><i>' + this.ICON.dl + '</i>Unduh</button></div>' +
         '<div class="tf-bar"><span></span></div>';
-      if (it.cover) d.querySelector('.tf-poster').style.backgroundImage = 'url("' + it.cover.replace(/"/g, '%22') + '")';
-      const v = d.querySelector('video'), bar = d.querySelector('.tf-bar span');
-      v.addEventListener('loadedmetadata', () => { if (v.videoWidth && v.videoHeight / v.videoWidth >= 1.5) v.classList.add('cv'); });
-      v.addEventListener('timeupdate', () => { if (v.duration) bar.style.width = (v.currentTime / v.duration * 100) + '%'; });
-      v.addEventListener('error', () => { if (v.getAttribute('src') && +d.dataset.i === this.idx) showToast('Video ini tidak bisa diputar, geser ke berikutnya'); });
       d.addEventListener('click', e => {
         const b = e.target.closest('.tf-act');
         if (b) { b.dataset.a === 'copy' ? this.copy(+d.dataset.i) : this.save(+d.dataset.i); return; }
-        if (v.paused) { d.classList.remove('paused'); this.play(v); } else { v.pause(); d.classList.add('paused'); }
+        if (this.v.parentNode !== d) return;
+        if (this.blocked) { this.gesture(); return; }
+        if (Date.now() - (this.ub || 0) < 500) return; // ketukan yang baru menyalakan suara tidak ikut menjeda
+        if (this.v.paused) { d.classList.remove('paused'); this.play(); } else { this.v.pause(); d.classList.add('paused'); }
       });
       list.appendChild(d); this.io.observe(d);
     });
+    if (this.idx < 0) this.activate(0);
   },
-  play(v) {
-    v.muted = this.muted;
+  play() {
+    const v = this.v; v.muted = this.muted || this.blocked;
     const p = v.play();
-    if (p && p.catch) p.catch(() => { if (!v.muted) { this.muted = true; v.muted = true; this.snd(); showToast('Ketuk ikon suara untuk menyalakan'); v.play().catch(() => {}); } });
+    if (p && p.catch) p.catch(err => {
+      if (err && err.name === 'NotAllowedError' && !v.muted) { this.blocked = true; v.muted = true; this.snd(); showToast('Ketuk layar untuk menyalakan suara'); v.play().catch(() => {}); }
+    });
   },
-  ensure(i) { const v = this.vid(i); if (v && !v.getAttribute('src')) { v.src = this.items[i].play; } return v; },
-  activate(i) {
-    if (!(i >= 0) || !this.items.length) return; this.idx = i;
-    const kids = $('tf-list').children;
-    for (let j = 0; j < kids.length; j++) {
-      const v = kids[j].querySelector('video');
-      if (j === i) { kids[j].classList.remove('paused'); const cv = this.ensure(j); this.play(cv); }
-      else if (j === i + 1) { const nv = this.ensure(j); nv.preload = 'auto'; v.pause(); }
-      else { v.pause(); if (Math.abs(j - i) > 2 && v.getAttribute('src')) { v.removeAttribute('src'); v.load(); } }
+  activate(i, force) {
+    const kids = $('tf-list').children, slide = kids[i]; if (!slide || !this.items[i]) return; this.idx = i;
+    for (let j = 0; j < kids.length; j++) { // gambar sampul hanya untuk slide di sekitar yang aktif
+      const im = kids[j].firstChild, near = Math.abs(j - i) <= 2;
+      if (near && !im.getAttribute('src') && this.items[j].cover) im.src = this.items[j].cover; else if (!near && im.getAttribute('src')) im.removeAttribute('src');
     }
+    const v = this.v;
+    if (force || v.parentNode !== slide) {
+      const old = v.parentNode; if (old && old.classList) old.classList.remove('paused', 'buf');
+      v.pause(); slide.insertBefore(v, slide.firstChild.nextSibling);
+      this.bar = slide.querySelector('.tf-bar span'); v.classList.remove('cv'); v.loop = true; v.muted = this.muted || this.blocked;
+      v.src = this.items[i].play; slide.classList.remove('paused'); this.buf(true); this.play();
+    } else { slide.classList.remove('paused'); this.play(); }
     if (i >= this.items.length - 3) this.load();
   },
-  pauseAll() { try { document.querySelectorAll('#tf-list video').forEach(v => v.pause()); } catch (e) {} },
   async copy(i) {
     const it = this.items[i]; if (!it) return; const link = this.link(it);
     try { await navigator.clipboard.writeText(link); }
