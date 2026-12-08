@@ -6946,9 +6946,10 @@ const TTF = {
     const get = async () => (await fetch(ep + '?' + qs)).json();
     const post = async () => (await fetch(ep, { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded; charset=UTF-8' }, body: qs })).json();
     // pencarian tikwm memakai POST; kalau gagal baru coba GET (batas layanan: 1 permintaan per detik)
-    const order = sr ? [post, get] : [get]; let j = null, err = null;
+    const prox = async () => (await fetch('/api/tikwm?path=' + (sr ? 'feed/search' : 'feed/list') + '&' + qs)).json();
+    const order = [prox].concat(sr ? [post, get] : [get]); let j = null, err = null;
     for (let k = 0; k < order.length; k++) {
-      if (k) await this.sleep(1200);
+      if (k && sr) await this.sleep(1200);
       try { const r = await order[k](); if (r) j = r; if (r && r.code === 0 && r.data) return r; } catch (e) { err = e; }
     }
     if (!j && err) throw err; return j;
