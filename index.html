@@ -1723,7 +1723,8 @@ select.glass-input{appearance:auto}
   <div id="tf-empty" class="tf-empty"></div>
   <div class="tf-top">
     <button class="tf-ib" onclick="TTF.close()" aria-label="Kembali">←</button>
-    <input id="tf-q" type="search" enterkeyhint="search" autocomplete="off" placeholder="Cari video TikTok..." onkeydown="if(event.key==='Enter')TTF.search()">
+    <input id="tf-q" type="search" enterkeyhint="search" autocomplete="off" placeholder="Cari video TikTok..." onkeydown="if(event.key==='Enter'||event.keyCode===13)TTF.search()" onsearch="TTF.search()">
+    <button class="tf-ib" onclick="TTF.search()" aria-label="Cari"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></button>
     <button class="tf-ib" id="tf-snd" onclick="TTF.toggleMute()" aria-label="Suara"></button>
   </div>
 </div>
@@ -6922,7 +6923,7 @@ const TTF = {
   buf(on) { const sl = this.v && this.v.parentNode; if (sl && sl.classList) sl.classList.toggle('buf', !!on); },
   say(msg, retry) { const e = $('tf-empty'); if (!msg) { e.className = 'tf-empty'; e.innerHTML = ''; return; } e.className = 'tf-empty on'; e.innerHTML = '<span>' + esc(msg) + '</span>' + (retry ? '<button onclick="TTF.retry()">Coba lagi</button>' : ''); },
   retry() { this.say(''); this.more = true; this.load(); },
-  search() { const q = ($('tf-q').value || '').trim(); $('tf-q').blur(); this.q = q; this.mode = q ? 'search' : 'trend'; this.unlock(); this.reset(); },
+  search() { const q = ($('tf-q').value || '').trim(); if (Date.now() - (this.sat || 0) < 700) return; this.sat = Date.now(); $('tf-q').blur(); this.q = q; this.mode = q ? 'search' : 'trend'; this.unlock(); this.reset(); },
   reset() {
     const v = this.v; v.pause(); v.removeAttribute('src'); v.remove(); try { v.load(); } catch (e) {}
     this.tok++; clearTimeout(this.pt); this.items = []; this.seen = new Set(); this.cursor = 0; this.more = true; this.loading = false; this.idx = -1; this.bar = null; this.blocked = false; this.snd();
@@ -6941,13 +6942,16 @@ const TTF = {
   sleep(ms) { return new Promise(r => setTimeout(r, ms)); },
   async req() {
     const sr = this.mode === 'search', ep = this.base + (sr ? 'feed/search' : 'feed/list');
-    const qs = sr ? 'keywords=' + encodeURIComponent(this.q) + '&count=12&cursor=' + this.cursor : 'region=' + this.region + '&count=12&hd=1';
-    let j = await (await fetch(ep + '?' + qs)).json();
-    if (sr && j.code !== 0) { // cadangan: POST form (batas tikwm 1 permintaan per detik)
-      await this.sleep(1200);
-      try { j = await (await fetch(ep, { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded; charset=UTF-8' }, body: qs })).json(); } catch (e) {}
+    const qs = sr ? 'keywords=' + encodeURIComponent(this.q) + '&count=12&cursor=' + this.cursor + '&hd=1' : 'region=' + this.region + '&count=12&hd=1';
+    const get = async () => (await fetch(ep + '?' + qs)).json();
+    const post = async () => (await fetch(ep, { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded; charset=UTF-8' }, body: qs })).json();
+    // pencarian tikwm memakai POST; kalau gagal baru coba GET (batas layanan: 1 permintaan per detik)
+    const order = sr ? [post, get] : [get]; let j = null, err = null;
+    for (let k = 0; k < order.length; k++) {
+      if (k) await this.sleep(1200);
+      try { const r = await order[k](); if (r) j = r; if (r && r.code === 0 && r.data) return r; } catch (e) { err = e; }
     }
-    return j;
+    if (!j && err) throw err; return j;
   },
   async load() {
     if (this.loading || !this.more) return;
@@ -6958,7 +6962,7 @@ const TTF = {
       for (let t = 0; t < 3 && !added && !empty; t++) {
         const wait = 1200 - (Date.now() - this.last); if (wait > 0) await this.sleep(wait);
         if (tok !== this.tok) return; this.last = Date.now();
-        let j; try { j = await this.req(); } catch (e) { why = 'koneksi ke layanan gagal'; continue; }
+        let j; try { j = await this.req(); } catch (e) { why = 'tidak bisa terhubung ke layanan (' + String(e && e.message || e).slice(0, 40) + ')'; continue; }
         if (tok !== this.tok) return;
         if (!j || j.code !== 0 || !j.data) { why = (j && j.msg) ? String(j.msg).slice(0, 80) : 'layanan menolak permintaan'; continue; }
         why = '';
