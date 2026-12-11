@@ -2535,6 +2535,13 @@ async function prosesStreaming(bubbleAI) {
     chatEl.scrollTop = chatEl.scrollHeight;
     isStreaming = false; $('kirim').disabled = false; return;
   }
+  const fl00 = lastQ ? FL.intent(lastQ.text) : null;
+  if (fl00) {
+    bubbleAI.textContent = fl00 === 'on' ? 'Menyalakan senter...' : 'Mematikan senter...';
+    const msg = await FL.run(fl00 === 'on');
+    bubbleAI.textContent = msg; currentChatHistory.push({ id: null, role: 'ai', text: msg }); saveChatToDB('ai', msg);
+    chatEl.scrollTop = chatEl.scrollHeight; isStreaming = false; $('kirim').disabled = false; return;
+  }
   const messages = [{ role: 'system', content: SYSTEM_PROMPT + SYSTEM_EXTRA + ' Nama user yang sedang chat: ' + currentUsername + ' (role ' + currentUserRole + ').' }];
   const hist = currentChatHistory.slice(-20).filter(m => !(m.role !== 'user' && /Flint|Nayla|dikembangkan oleh|dibuat oleh|created by|developed by/.test(m.text)));
   hist.forEach((m, i) => {
@@ -2543,7 +2550,7 @@ async function prosesStreaming(bubbleAI) {
     messages.push({ role: m.role === 'user' ? 'user' : 'assistant', content: t });
   });
   const CODEY = !!(lastQ && /(kode|code|html|css|javascript|script|program|website|web\b|aplikasi|game|buatkan|bikinkan)/i.test(lastQ.text));
-  let flRan = false; const fl0 = lastQ ? FL.intent(lastQ.text) : null; if (fl0) { flRan = true; FL.run(fl0 === 'on'); }
+  let flRan = false;
   let fullText = '', rq = 0, lastR = 0;
   const doRender = () => { rq = 0; lastR = Date.now(); bubbleAI.innerHTML = parseMarkdown(fullText); chatEl.scrollTop = chatEl.scrollHeight; };
   const schedRender = () => {
@@ -2589,9 +2596,12 @@ async function prosesStreaming(bubbleAI) {
   }
   const ALT = 'https://syranx-ai.vercel.app/api/chat';
   async function onceFB(msgs) {
-    const before = fullText.length;
-    try { return await once(msgs, BACKEND_URL); }
-    catch (e) { if (fullText.length === before && BACKEND_URL !== ALT && !/^HTTP/.test(e.message)) return await once(msgs, ALT); throw e; }
+    const before = fullText.length; let err;
+    for (const u of BACKEND_URL === ALT ? [BACKEND_URL, BACKEND_URL] : [BACKEND_URL, BACKEND_URL, ALT]) {
+      try { return await once(msgs, u); }
+      catch (e) { err = e; if (fullText.length !== before || /^HTTP/.test(e.message)) throw e; await new Promise(r => setTimeout(r, 600)); }
+    }
+    throw err;
   }
   try {
     let fin = await onceFB(messages), rounds = 0;
@@ -2637,13 +2647,17 @@ const FL = {
   async run(on) {
     const r = await this.set(on);
     const m = { ok: on ? 'Senter dinyalakan' : 'Senter dimatikan', nosupport: 'Browser ini tidak mendukung kontrol senter', notorch: 'HP/browser ini tidak punya akses senter (coba Chrome Android)', denied: 'Izin kamera ditolak, senter butuh izin kamera', error: 'Senter gagal dinyalakan' };
-    showToast(m[r] || m.error); return r;
+    showToast(m[r] || m.error); return m[r] || m.error;
   },
   intent(t) {
-    const q = String(t || '').toLowerCase();
-    if (!/(senter|lampu\s*(hp|flash)|flashlight|flash\s*hp|torch)/.test(q)) return null;
-    if (/(matikan|mati(in)?|tutup|off|padamkan|stop)/.test(q)) return 'off';
-    if (/(nyala|hidup|aktif|buka|on\b|turn on)/.test(q)) return 'on';
+    const q = String(t || '').toLowerCase().trim();
+    const has = /(senter|lampu|flash|torch|lentera)/.test(q);
+    const off = /(matikan|matiin|mati\b|tutup|\boff\b|padamkan|stop|cukup)/.test(q);
+    const on = /(nyala|hidup|aktif|buka|\bon\b|turn on|terang)/.test(q);
+    if (has && off) return 'off';
+    if (has && on) return 'on';
+    if (!off && !on && has && q.split(/\s+/).length <= 2) return this.stream ? 'off' : 'on';
+    if (off && this.stream && q.split(/\s+/).length <= 3) return 'off';
     return null;
   }
 };
