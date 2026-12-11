@@ -10,7 +10,18 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Syranx">
-<title>Syranx AI</title>
+<title>Syranx AI - Asisten AI, Chat, Game dan Tools</title>
+<meta name="description" content="Syranx AI: asisten AI berbahasa Indonesia dengan chat global, game mini, tools, musik, dan banyak lagi. Gratis dipakai langsung dari browser.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://syranx.my.id/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Syranx AI">
+<meta property="og:title" content="Syranx AI - Asisten AI, Chat, Game dan Tools">
+<meta property="og:description" content="Asisten AI berbahasa Indonesia dengan chat global, game mini, dan tools.">
+<meta property="og:url" content="https://syranx.my.id/">
+<meta property="og:image" content="https://syranx.my.id/icon-512.png">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Syranx AI","alternateName":["Syranx","SYRANX"],"url":"https://syranx.my.id/"}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
@@ -2531,6 +2542,8 @@ async function prosesStreaming(bubbleAI) {
     if (m.role !== 'user' && t.length > 6000 && i < hist.length - 1) t = t.slice(0, 6000) + '\n...(dipotong)';
     messages.push({ role: m.role === 'user' ? 'user' : 'assistant', content: t });
   });
+  const CODEY = !!(lastQ && /(kode|code|html|css|javascript|script|program|website|web\b|aplikasi|game|buatkan|bikinkan)/i.test(lastQ.text));
+  let flRan = false; const fl0 = lastQ ? FL.intent(lastQ.text) : null; if (fl0) { flRan = true; FL.run(fl0 === 'on'); }
   let fullText = '', rq = 0, lastR = 0;
   const doRender = () => { rq = 0; lastR = Date.now(); bubbleAI.innerHTML = parseMarkdown(fullText); chatEl.scrollTop = chatEl.scrollHeight; };
   const schedRender = () => {
@@ -2542,7 +2555,7 @@ async function prosesStreaming(bubbleAI) {
   const cancelR = () => { if (rq) { try { cancelAnimationFrame(rq); clearTimeout(rq); } catch (e) {} rq = 0; } };
   // satu putaran stream; mengembalikan finish_reason
   async function once(msgs, url) {
-    const res = await fetch(url || BACKEND_URL, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ model: selectedModel, messages: msgs, stream: true, max_tokens: 16000 }) });
+    const res = await fetch(url || BACKEND_URL, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(CODEY ? { model: selectedModel, messages: msgs, stream: true, max_tokens: 16000 } : { model: selectedModel, messages: msgs, stream: true }) });
     if (!res.ok) {
       let detail = '';
       try { const t = await res.text(); try { const j = JSON.parse(t); detail = j.error?.message || j.message || t; } catch (_) { detail = t; } } catch (_) {}
@@ -2567,7 +2580,7 @@ async function prosesStreaming(bubbleAI) {
         if (payload === '[DONE]') continue;
         try {
           const ch = JSON.parse(payload).choices?.[0]; const d = ch?.delta?.content;
-          if (d) { fullText += d; schedRender(); }
+          if (d) { fullText += d; schedRender(); if (!flRan) { const fm = fullText.match(/\[\[senter:(on|off)\]\]/i); if (fm) { flRan = true; FL.run(fm[1].toLowerCase() === 'on'); } } }
           if (ch?.finish_reason) fin = ch.finish_reason;
         } catch (e) {}
       }
@@ -2597,7 +2610,7 @@ async function prosesStreaming(bubbleAI) {
     else if (!shown) { bubbleAI.textContent = 'Respon kosong. Coba lagi atau ganti model.'; }
     const save = shown || (cmd ? bubbleAI.textContent : '');
     if (save) { currentChatHistory.push({ id: null, role: 'ai', text: save }); saveChatToDB('ai', save); }
-    if (cmd) FL.run(cmd === 'on');
+    if (cmd && !flRan) FL.run(cmd === 'on');
   } catch (e) {
     cancelR();
     if (fullText) { bubbleAI.innerHTML = parseMarkdown(fullText) + '<br><small>(terputus: ' + esc(e.message) + ')</small>'; currentChatHistory.push({ id: null, role: 'ai', text: stripFx(fullText) }); saveChatToDB('ai', stripFx(fullText)); }
@@ -2614,7 +2627,7 @@ const FL = {
     if (this.stream) return 'ok';
     if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) return 'nosupport';
     try {
-      const st = await navigator.mediaDevices.getUserMedia({ video: { facingMode: { ideal: 'environment' } } });
+      const st = await navigator.mediaDevices.getUserMedia({ video: { facingMode: { ideal: 'environment' }, width: { ideal: 320 }, height: { ideal: 240 } }, audio: false });
       const tr = st.getVideoTracks()[0], caps = tr && tr.getCapabilities ? tr.getCapabilities() : {};
       if (!caps.torch) { st.getTracks().forEach(t => t.stop()); return 'notorch'; }
       await tr.applyConstraints({ advanced: [{ torch: true }] });
