@@ -1907,7 +1907,7 @@ select.glass-input{appearance:auto}
 // ================= KONFIGURASI =================
 const SUPABASE_URL = 'https://wiqqhjbkhegqspclfory.supabase.co';
 const SUPABASE_ANON_KEY = 'sb_publishable_G7M780_MIBMjpdbwKy_qvw_YK_JtecB';
-const BACKEND_URL = 'https://syranx-ai.vercel.app/api/chat';
+const BACKEND_URL = (/^https?:$/.test(location.protocol) && !/^(localhost|127\.)/.test(location.hostname)) ? '/api/chat' : 'https://syranx-ai.vercel.app/api/chat';
 
 const AI_MODELS = [
   'openrouter/free',
