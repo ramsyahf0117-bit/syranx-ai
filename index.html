@@ -2541,8 +2541,8 @@ async function prosesStreaming(bubbleAI) {
   };
   const cancelR = () => { if (rq) { try { cancelAnimationFrame(rq); clearTimeout(rq); } catch (e) {} rq = 0; } };
   // satu putaran stream; mengembalikan finish_reason
-  async function once(msgs) {
-    const res = await fetch(BACKEND_URL, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ model: selectedModel, messages: msgs, stream: true, max_tokens: 16000 }) });
+  async function once(msgs, url) {
+    const res = await fetch(url || BACKEND_URL, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ model: selectedModel, messages: msgs, stream: true, max_tokens: 16000 }) });
     if (!res.ok) {
       let detail = '';
       try { const t = await res.text(); try { const j = JSON.parse(t); detail = j.error?.message || j.message || t; } catch (_) { detail = t; } } catch (_) {}
@@ -2574,13 +2574,19 @@ async function prosesStreaming(bubbleAI) {
     }
     return fin;
   }
+  const ALT = 'https://syranx-ai.vercel.app/api/chat';
+  async function onceFB(msgs) {
+    const before = fullText.length;
+    try { return await once(msgs, BACKEND_URL); }
+    catch (e) { if (fullText.length === before && BACKEND_URL !== ALT && !/^HTTP/.test(e.message)) return await once(msgs, ALT); throw e; }
+  }
   try {
-    let fin = await once(messages), rounds = 0;
+    let fin = await onceFB(messages), rounds = 0;
     // terpotong karena batas token: minta lanjutan otomatis (maks 8x)
     while ((fin === 'length' || fin === 'max_tokens') && rounds < 8) {
       rounds++;
       const cont = messages.concat([{ role: 'assistant', content: fullText.slice(-12000) }, { role: 'user', content: 'Lanjutkan PERSIS dari titik terakhir tadi, tanpa mengulang apa pun yang sudah ditulis, tanpa salam, dan tanpa membuka blok kode baru jika masih di dalam blok kode.' }]);
-      fin = await once(cont);
+      fin = await onceFB(cont);
     }
     cancelR();
     const cmdM = [...fullText.matchAll(FX_RE)].pop();
