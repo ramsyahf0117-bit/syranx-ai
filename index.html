@@ -2575,7 +2575,7 @@ async function prosesStreaming(bubbleAI) {
       return c?.finish_reason || '';
     }
     const reader = res.body.getReader(), decoder = new TextDecoder();
-    let buf = '', fin = '';
+    let buf = '', fin = '', sawDone = false;
     while (true) {
       const { done, value } = await reader.read(); if (done) break;
       buf += decoder.decode(value, { stream: true });
@@ -2584,7 +2584,7 @@ async function prosesStreaming(bubbleAI) {
         const line = raw.trim();
         if (!line.startsWith('data:')) continue;
         const payload = line.slice(5).trim();
-        if (payload === '[DONE]') continue;
+        if (payload === '[DONE]') { sawDone = true; continue; }
         try {
           const ch = JSON.parse(payload).choices?.[0]; const d = ch?.delta?.content;
           if (d) { fullText += d; schedRender(); if (!flRan) { const fm = fullText.match(/\[\[senter:(on|off)\]\]/i); if (fm) { flRan = true; FL.run(fm[1].toLowerCase() === 'on'); } } }
@@ -2592,7 +2592,7 @@ async function prosesStreaming(bubbleAI) {
         } catch (e) {}
       }
     }
-    return fin;
+    return fin || (sawDone ? '' : 'net');
   }
   const ALT = 'https://syranx-ai.vercel.app/api/chat';
   async function onceFB(msgs) {
@@ -2604,12 +2604,14 @@ async function prosesStreaming(bubbleAI) {
     throw err;
   }
   try {
-    let fin = await onceFB(messages), rounds = 0;
-    // terpotong karena batas token: minta lanjutan otomatis (maks 8x)
-    while ((fin === 'length' || fin === 'max_tokens') && rounds < 8) {
+    let fin = '', rounds = 0, nets = 0, lastErr = null;
+    try { fin = await onceFB(messages); } catch (e) { if (!fullText) throw e; fin = 'net'; lastErr = e; }
+    // terpotong (batas token atau koneksi putus): minta lanjutan otomatis
+    while ((fin === 'length' || fin === 'max_tokens' || fin === 'net') && rounds < 8) {
+      if (fin === 'net' && ++nets > 3) { if (lastErr) throw lastErr; break; }
       rounds++;
       const cont = messages.concat([{ role: 'assistant', content: fullText.slice(-12000) }, { role: 'user', content: 'Lanjutkan PERSIS dari titik terakhir tadi, tanpa mengulang apa pun yang sudah ditulis, tanpa salam, dan tanpa membuka blok kode baru jika masih di dalam blok kode.' }]);
-      fin = await onceFB(cont);
+      try { fin = await onceFB(cont); } catch (e) { fin = 'net'; lastErr = e; }
     }
     cancelR();
     const cmdM = [...fullText.matchAll(FX_RE)].pop();
