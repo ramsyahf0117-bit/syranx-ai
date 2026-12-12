@@ -19,7 +19,7 @@
 <meta property="og:title" content="Syranx AI - Asisten AI, Chat, Game dan Tools">
 <meta property="og:description" content="Asisten AI berbahasa Indonesia dengan chat global, game mini, dan tools.">
 <meta property="og:url" content="https://syranx.my.id/">
-<meta property="og:image" content="https://syranx.my.id/icon-512.png">
+<meta property="og:image" content="https://syranx.my.id/icon-192.png">
 <meta name="twitter:card" content="summary">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Syranx AI","alternateName":["Syranx","SYRANX"],"url":"https://syranx.my.id/"}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -1182,6 +1182,33 @@ input[type=range]::-moz-range-thumb{background:var(--blue) !important;border:var
   .bubble .code-blk pre { margin:0; border:0; border-radius:0; background:transparent; max-height:60vh; overflow:auto; }
   .lcd { font-family:'JetBrains Mono',monospace; background:#0b1a0f; color:#5dff8a; border:2px solid #1f3d28; border-radius:8px; padding:4px 10px; letter-spacing:2px; font-size:15px; text-shadow:0 0 6px rgba(93,255,138,.7); display:inline-block; min-width:128px; text-align:center; }
   .ch-t3 { width:58px !important; text-align:center; font-family:'JetBrains Mono',monospace; }
+  .auth-or { display:flex; align-items:center; gap:10px; margin:12px 0 10px; color:var(--text-2); font-size:12px; }
+  .auth-or::before, .auth-or::after { content:''; flex:1; height:1px; background:var(--border); }
+  .g-login { width:100%; display:flex; align-items:center; justify-content:center; gap:10px; padding:12px 14px; border-radius:14px; border:2px solid #0b1020; background:#fff; color:#111; font-weight:700; font-size:14px; cursor:pointer; font-family:inherit; }
+  .g-login:active { transform:translate(1px,1px); }
+  #uname-screen { position:fixed; inset:0; z-index:99999; background:rgba(0,0,0,.72); display:flex; align-items:center; justify-content:center; padding:20px; }
+  #uname-screen .un-box { width:100%; max-width:360px; background:#fffdf5; color:#111; border:3px solid #0b1020; border-radius:20px; padding:18px; box-shadow:5px 5px 0 #0b1020; }
+  #uname-screen h3 { margin-bottom:6px; } #uname-screen p { font-size:13px; line-height:1.5; margin-bottom:10px; }
+  #uname-screen input { width:100%; padding:12px; border-radius:12px; border:2px solid #0b1020; font-size:15px; margin-bottom:8px; }
+  #uname-screen .un-err { color:#d62b1f; font-size:13px; min-height:18px; margin-bottom:6px; }
+  #uname-screen .un-row { display:flex; gap:8px; } #uname-screen button { flex:1; padding:11px; border-radius:12px; border:2px solid #0b1020; font-weight:700; cursor:pointer; background:#ffd93b; }
+  #uname-screen button.ghost { background:#fff; }
+  .rp-wrap { position:fixed; inset:0; z-index:99998; background:rgba(0,0,0,.72); display:flex; align-items:center; justify-content:center; padding:20px; }
+  .rp-box { width:100%; max-width:380px; background:#fffdf5; color:#111; border:3px solid #0b1020; border-radius:20px; padding:18px; box-shadow:5px 5px 0 #0b1020; display:flex; flex-direction:column; gap:9px; }
+  .rp-box h3 { margin:0; } .rp-box p { font-size:13px; line-height:1.5; margin:0 0 4px; }
+  .rp-b { text-align:left; padding:11px 13px; border-radius:14px; border:2px solid #0b1020; background:#ffd93b; color:#111; font-family:inherit; cursor:pointer; display:flex; flex-direction:column; gap:2px; font-size:14px; }
+  .rp-b span { font-size:12px; opacity:.8; } .rp-b.ghost { background:#fff; text-align:center; font-weight:700; }
+  .ma-box { display:flex; flex-direction:column; gap:7px; margin-bottom:8px; }
+  .ma-t { font-weight:700; font-size:13px; color:var(--strong, #111); }
+  .ma-r { display:flex; align-items:center; gap:8px; padding:8px 10px; border:2px solid #0b1020; border-radius:12px; background:#fff; color:#111; }
+  .ma-r.on { background:#ffd93b; } .ma-n { flex:1; font-weight:700; min-width:0; overflow:hidden; text-overflow:ellipsis; } .ma-n small { font-weight:600; opacity:.7; }
+  .ma-r button { border:2px solid #0b1020; border-radius:10px; background:#fff; padding:5px 10px; font-weight:700; font-size:12px; cursor:pointer; font-family:inherit; color:#111; }
+  .ma-r button.red { background:#ffd7d2; }
+  .gr-row { display:flex; align-items:center; gap:10px; margin:4px 0; }
+  .gr-logo { display:inline-flex; align-items:center; justify-content:center; border-radius:50%; background:color-mix(in srgb, var(--c) 18%, #0b1020); color:var(--c); border:2px solid var(--c); padding:4px; flex-shrink:0; box-shadow:0 0 12px color-mix(in srgb, var(--c) 45%, transparent); }
+  .gr-logo svg { width:100%; height:100%; }
+  .gr-t { display:flex; flex-direction:column; line-height:1.25; } .gr-t b { font-size:15px; } .gr-t small, .gr-n { font-size:11px; opacity:.75; }
+  .gr-bar { height:8px; border-radius:6px; background:rgba(128,128,128,.25); overflow:hidden; margin:7px 0 3px; } .gr-bar i { display:block; height:100%; border-radius:6px; }
 </style><style id="theme-common">
 /* ===== PERFORMA ===== */
 #chat,.chat-area,.dm-scroll,.overlay-content,#sh-body,.prof-scroll{overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
@@ -1470,6 +1497,11 @@ select.glass-input{appearance:auto}
       <button class="btn-primary" onclick="register()">BUAT AKUN</button>
       <p class="auth-switch">Sudah punya akun? <a onclick="showLogin()">Masuk</a></p>
     </div>
+    <div id="cf-box" style="display:flex;justify-content:center;margin:6px 0"></div>
+    <div id="auth-alt">
+      <div class="auth-or"><span>atau</span></div>
+      <button type="button" class="g-login" onclick="googleLogin()"><svg viewBox="0 0 48 48" width="20" height="20"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg><span>Masuk dengan Google</span></button>
+    </div>
     <div class="error-msg" id="auth-error"></div>
   </div>
 </div>
@@ -1546,11 +1578,11 @@ select.glass-input{appearance:auto}
   <div class="overlay-content">
     <p style="color:var(--text-2);font-size:13px;margin-bottom:20px;text-align:center">Pilih role yang ingin kamu beli. Pesanan akan langsung masuk ke CS (Pais).</p>
     <div class="role-card" onclick="requestRole('admin','Rp 2.000')">
-      <div class="role-card-info"><h4>Role Admin (Gacor Min)</h4><p>Bisa chat global, DM & 2 pilihan model AI. (Tanpa Tools)</p></div>
+      <div class="role-card-info"><h4>Role Nova (VIP)</h4><p>Bisa chat global, DM & 2 pilihan model AI. (Tanpa Tools)</p></div>
       <div class="role-price">Rp 2.000</div>
     </div>
     <div class="role-card" onclick="requestRole('ceo','Rp 5.000')">
-      <div class="role-card-info"><h4>Role CEO (Tuan Muda)</h4><p>Semua fitur terbuka & 5 pilihan model AI.</p></div>
+      <div class="role-card-info"><h4>Role Supernova (VVIP)</h4><p>Semua fitur terbuka & 5 pilihan model AI.</p></div>
       <div class="role-price" style="color:#ec4899">Rp 5.000</div>
     </div>
     <button class="set-btn" style="width:100%;max-width:420px;margin-top:8px" onclick="RDM.open()"><span>Punya kode redeem? Tukar di sini</span><span>›</span></button>
@@ -1558,8 +1590,8 @@ select.glass-input{appearance:auto}
       <h4>Kelamaan nunggu CS?</h4>
       <p>Chat staff langsung lewat WhatsApp. Pilih role dulu, lalu pilih staff. Pesan otomatis terisi, kamu tinggal tekan kirim di WhatsApp.</p>
       <div class="wa-chips">
-        <button class="wa-chip active" id="wa-chip-admin" onclick="setWaRole('admin')">Admin · Rp 2.000</button>
-        <button class="wa-chip" id="wa-chip-ceo" onclick="setWaRole('ceo')">CEO · Rp 5.000</button>
+        <button class="wa-chip active" id="wa-chip-admin" onclick="setWaRole('admin')">Nova VIP · Rp 2.000</button>
+        <button class="wa-chip" id="wa-chip-ceo" onclick="setWaRole('ceo')">Supernova VVIP · Rp 5.000</button>
       </div>
       <div id="wa-staff-list"></div>
     </div>
@@ -1613,6 +1645,8 @@ select.glass-input{appearance:auto}
       <div style="padding-top:2px">
         <button class="set-btn" onclick="ACC.openPw()"><span>Ganti password</span><span>›</span></button>
         <button class="set-btn" onclick="RDM.open()"><span>Tukar kode redeem</span><span>›</span></button>
+        <div id="ma-box" class="ma-box"></div>
+        <button class="set-btn" onclick="googleLink()"><span>Hubungkan akun Google</span><span>›</span></button>
         <button class="set-btn" onclick="RCV.openSet()"><span>Pemulihan password (lupa password)</span><span>›</span></button>
         <button class="set-btn danger" onclick="ACC.openDel()"><span>Hapus akun</span><span></span></button>
       </div>
@@ -1929,6 +1963,9 @@ const AI_MODELS = [
 ];
 const MODEL_LABELS = ['Auto (Free)', 'Nemotron Ultra', 'Nemotron Lightning', 'North Mini Code', 'Nemotron Nano'];
 const STAFF = ['cs', 'owner', 'developer'];
+// Nama tampilan peran (nilai di database tetap member/admin/ceo/cs/owner/developer)
+const ROLE_LABEL = { member: 'CREW', admin: 'NOVA VIP', ceo: 'SUPERNOVA VVIP', cs: 'HELPER', owner: 'OWNER', developer: 'DEVELOPER' };
+function RN(r) { const k = String(r || '').toLowerCase(); return ROLE_LABEL[k] || k.toUpperCase(); }
 
 let supabaseClient = null;
 try { supabaseClient = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY); }
@@ -2016,15 +2053,72 @@ window.addEventListener('DOMContentLoaded', async () => {
   try {
     const { data: { session } } = await supabaseClient.auth.getSession();
     if (session) {
-      currentUserId = session.user.id;
-      currentUsername = session.user.email.split('@')[0];
-      await fetchUserProfile();
-      await masukApp();
-    } else $('auth-screen').classList.add('show');
-  } catch (e) { $('auth-screen').classList.add('show'); }
+      const ok = await adoptSession(session);
+      if (ok) await masukApp();
+      else pickUsername(((session.user.email || '').split('@')[0] || '').toLowerCase().replace(/[^a-z0-9_.-]/g, '').slice(0, 20));
+    } else { $('auth-screen').classList.add('show'); initCaptcha(); try { if (sessionStorage.getItem('syranx_adding')) { sessionStorage.removeItem('syranx_adding'); $('auth-error').style.color = '#2563eb'; $('auth-error').textContent = 'Masuk atau daftar dengan akun lain. Akun sebelumnya tetap tersimpan di HP ini.'; } } catch (e) {} }
+  } catch (e) { $('auth-screen').classList.add('show'); initCaptcha(); }
 });
 
 // ================= AUTH =================
+// Isi site key Cloudflare Turnstile di sini (kosong = captcha dimatikan di aplikasi).
+// Kalau captcha diaktifkan di Supabase, site key WAJIB diisi supaya login tidak gagal.
+const TURNSTILE_KEY = '';
+let capTok = null, capWid = null;
+function initCaptcha() {
+  if (!TURNSTILE_KEY || capWid !== null) return;
+  const go = () => { try { capWid = turnstile.render('#cf-box', { sitekey: TURNSTILE_KEY, callback: t => { capTok = t; }, 'expired-callback': () => { capTok = null; }, 'error-callback': () => { capTok = null; } }); } catch (e) {} };
+  if (window.turnstile) return go();
+  const sc = document.createElement('script'); sc.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit'; sc.async = true; sc.onload = go; document.head.appendChild(sc);
+}
+function needCaptcha(err) { if (!TURNSTILE_KEY) return false; if (!capTok) { err.textContent = 'Selesaikan verifikasi "bukan robot" dulu'; return true; } return false; }
+function useCaptcha() { const t = capTok; capTok = null; try { if (window.turnstile && capWid !== null) turnstile.reset(capWid); } catch (e) {} return t ? { captchaToken: t } : undefined; }
+async function googleLogin() {
+  const err = $('auth-error'); err.textContent = '';
+  if (!supabaseClient) return err.textContent = 'Supabase belum siap';
+  try {
+    showLoading('MEMBUKA GOOGLE...');
+    const { error } = await supabaseClient.auth.signInWithOAuth({ provider: 'google', options: { redirectTo: location.origin + '/', queryParams: { prompt: 'select_account' } } });
+    if (error) throw error;
+    setTimeout(() => { try { hideLoading(); } catch (e) {} }, 8000);
+  } catch (e) { hideLoading(); err.textContent = /provider is not enabled|Unsupported provider/i.test(e.message || '') ? 'Login Google belum diaktifkan di Supabase' : 'Gagal: ' + (e.message || e); }
+}
+async function googleLink() {
+  try {
+    const { error } = await supabaseClient.auth.linkIdentity({ provider: 'google', options: { redirectTo: location.origin + '/', queryParams: { prompt: 'select_account' } } });
+    if (error) throw error;
+  } catch (e) { showToast(/manual linking/i.test(e.message || '') ? 'Aktifkan "Manual linking" di Supabase (Auth > Sign In/Providers) dulu' : 'Gagal: ' + (e.message || e)); }
+}
+// Username dari sesi: akun lama pakai email username@syranx.com; akun Google memakai username di tabel profiles
+async function adoptSession(session) {
+  currentUserId = session.user.id;
+  const em = session.user.email || '';
+  if (/@syranx\.com$/i.test(em)) { currentUsername = em.split('@')[0]; await fetchUserProfile(); return true; }
+  const { data } = await supabaseClient.from('profiles').select('username').eq('id', currentUserId).maybeSingle();
+  if (data && data.username) { currentUsername = data.username; await fetchUserProfile(); return true; }
+  return false;
+}
+function pickUsername(suggest) {
+  $('auth-screen').classList.remove('show'); hideLoading();
+  let el = $('uname-screen'); if (el) el.remove();
+  el = document.createElement('div'); el.id = 'uname-screen';
+  el.innerHTML = '<div class="un-box"><h3>Pilih username</h3><p>Akun Google kamu sudah terhubung. Pilih username untuk SYRANX (3-20 karakter: huruf kecil, angka, _ . -). Username ini yang dilihat orang lain.</p><input id="un-in" maxlength="20" autocomplete="off" autocapitalize="none" placeholder="username"><div class="un-err" id="un-err"></div><div class="un-row"><button class="ghost" id="un-out">Batal</button><button id="un-ok">Simpan</button></div></div>';
+  document.body.appendChild(el);
+  const inp = $('un-in'); inp.value = suggest || '';
+  $('un-out').onclick = async () => { try { await supabaseClient.auth.signOut(); } catch (e) {} location.reload(); };
+  $('un-ok').onclick = async () => {
+    const u = inp.value.trim().toLowerCase(), er = $('un-err');
+    if (!/^[a-z0-9_.-]{3,20}$/.test(u)) return er.textContent = 'Username 3-20 karakter: huruf kecil, angka, _ . -';
+    er.textContent = 'Memeriksa...';
+    const ex = await supabaseClient.from('profiles').select('id').ilike('username', u).limit(1);
+    if (ex.error) return er.textContent = 'Gagal memeriksa: ' + ex.error.message;
+    if (ex.data && ex.data.length) return er.textContent = 'Username sudah dipakai';
+    currentUsername = u; await createProfile(u);
+    const chk = await supabaseClient.from('profiles').select('username').eq('id', currentUserId).maybeSingle();
+    if (!chk.data || chk.data.username !== u) { er.textContent = 'Gagal menyimpan username, coba lagi'; return; }
+    el.remove(); await fetchUserProfile(); await masukApp();
+  };
+}
 function showRegister() { $('login-form').style.display = 'none'; $('register-form').style.display = 'block'; $('auth-error').textContent = ''; }
 function showLogin() { $('register-form').style.display = 'none'; $('login-form').style.display = 'block'; $('auth-error').textContent = ''; }
 function togglePass(id) { const el = $(id); el.type = el.type === 'password' ? 'text' : 'password'; }
@@ -2037,16 +2131,17 @@ async function register() {
   if (p !== p2) return err.textContent = 'Password tidak sama';
   const rq = $('reg-q').value.trim(), ra = $('reg-a').value.trim();
   if ((rq || ra) && (rq.length < 5 || ra.length < 3)) return err.textContent = 'Pertanyaan min 5 dan jawaban min 3 karakter (atau kosongkan keduanya)';
+  if (needCaptcha(err)) return;
   showLoading('MEMBUAT AKUN...');
   try {
-    const { data, error } = await supabaseClient.auth.signUp({ email: `${u}@syranx.com`, password: p });
+    const { data, error } = await supabaseClient.auth.signUp({ email: `${u}@syranx.com`, password: p, options: useCaptcha() });
     if (error) throw error;
     if (!data.session) { hideLoading(); err.textContent = 'Akun dibuat, tapi konfirmasi email aktif di Supabase. Matikan "Confirm email" di Auth > Providers > Email.'; return; }
     currentUserId = data.user.id; currentUsername = u;
     await createProfile(u);
     if (rq && ra) { try { await RCV.save(rq, ra); } catch (e) {} }
     const rc = ($('reg-code').value || '').trim();
-    if (rc) { try { const r = await supabaseClient.rpc('redeem_code', { p_code: rc }); if (r.error) showToast('Kode redeem: ' + r.error.message); else { await fetchUserProfile(); showToast('Kode dipakai, kamu sekarang ' + String(r.data && r.data.role || '').toUpperCase()); } } catch (e) {} }
+    if (rc) { try { const r = await supabaseClient.rpc('redeem_code', { p_code: rc }); if (r.error) showToast('Kode redeem: ' + r.error.message); else { await fetchUserProfile(); showToast('Kode dipakai, kamu sekarang ' + RN(r.data && r.data.role)); } } catch (e) {} }
     hideLoading();
     await masukApp();
   } catch (e) {
@@ -2058,9 +2153,10 @@ async function register() {
 async function login() {
   const u = $('login-user').value.trim().toLowerCase(), p = $('login-pass').value, err = $('auth-error');
   if (!u || !p) return err.textContent = 'Isi semua field';
+  if (needCaptcha(err)) return;
   showLoading('VERIFIKASI...');
   try {
-    const { data, error } = await supabaseClient.auth.signInWithPassword({ email: `${u}@syranx.com`, password: p });
+    const { data, error } = await supabaseClient.auth.signInWithPassword({ email: `${u}@syranx.com`, password: p, options: useCaptcha() });
     if (error) throw error;
     currentUserId = data.user.id; currentUsername = u;
     await fetchUserProfile();
@@ -2069,8 +2165,114 @@ async function login() {
   } catch (e) { hideLoading(); err.textContent = 'Username atau password salah'; }
 }
 
+// ================= RANK GAME =================
+const RANKS = [
+  { k: 'explorer', n: 'Explorer', min: 0, c: '#38bdf8', svg: '<circle cx="12" cy="12" r="9"/><path d="M15.6 8.4l-2.1 5.1-5.1 2.1 2.1-5.1z" fill="currentColor"/>' },
+  { k: 'guardian', n: 'Guardian', min: 50, c: '#34d399', svg: '<path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z"/><path d="M8.8 12l2.2 2.2 4.2-4.4"/>' },
+  { k: 'architect', n: 'Architect', min: 200, c: '#a78bfa', svg: '<path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M12 12l8-4.5M12 12v9M12 12L4 7.5"/>' },
+  { k: 'immortal', n: 'Immortal', min: 500, c: '#fbbf24', tag: 'Crazy People are unmatched', svg: '<path d="M3 8l4.5 4L12 5l4.5 7L21 8l-2 11H5z" fill="currentColor" fill-opacity=".25"/><path d="M12 2v1.5M8.5 19h7"/>' }
+];
+const GR = {
+  cache: {}, mine: null,
+  rankOf(p) { let r = RANKS[0]; for (const x of RANKS) if (p >= x.min) r = x; return r; },
+  next(p) { return RANKS.find(x => x.min > p) || null; },
+  logo(r, sz) { sz = sz || 30; return '<span class="gr-logo" style="--c:' + r.c + ';width:' + sz + 'px;height:' + sz + 'px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">' + r.svg + '</svg></span>'; },
+  html(pts, mine) {
+    const r = this.rankOf(pts), nx = this.next(pts);
+    let h = '<div class="gr-row">' + this.logo(r, 34) + '<div class="gr-t"><b style="color:' + r.c + '">' + r.n + '</b><small>' + pts + ' poin' + (r.tag ? ' · ' + r.tag : '') + '</small></div></div>';
+    if (mine && nx) { const pc = Math.max(4, Math.min(100, Math.round((pts - r.min) / (nx.min - r.min) * 100))); h += '<div class="gr-bar"><i style="width:' + pc + '%;background:' + r.c + '"></i></div><small class="gr-n">' + (nx.min - pts) + ' poin lagi menuju ' + nx.n + '</small>'; }
+    return h;
+  },
+  async fetch(id) {
+    const c = this.cache[id]; if (c && Date.now() - c.t < 30000) return c.d;
+    let d = null; try { const r = await supabaseClient.from('game_rank').select('pts,wins,games').eq('user_id', id).maybeSingle(); if (!r.error) d = r.data; } catch (e) {}
+    this.cache[id] = { t: Date.now(), d }; return d;
+  },
+  // kind: win | draw | loss | botwin | botloss (bot: poin kecil)
+  async result(kind) {
+    try {
+      if (!supabaseClient || !currentUserId) return;
+      const old = (await this.fetch(currentUserId)) || { pts: 0 };
+      const r = await supabaseClient.rpc('game_report', { p_kind: kind }); if (r.error || !r.data) return;
+      const d = r.data; this.cache[currentUserId] = { t: Date.now(), d: { pts: d.pts, wins: d.wins, games: d.games } };
+      const a = this.rankOf(old.pts || 0), b = this.rankOf(d.pts);
+      if (b.k !== a.k) showToast('RANK NAIK! Sekarang ' + b.n + (b.tag ? ' - ' + b.tag : ''));
+      else if (d.gained > 0) showToast('+' + d.gained + ' poin rank (' + b.n + ')');
+    } catch (e) {}
+  },
+  watch() {
+    setInterval(() => {
+      document.querySelectorAll('.prof-rank:not([data-done])').forEach(async el => {
+        el.dataset.done = '1'; const id = el.dataset.uid, d = await this.fetch(id);
+        el.innerHTML = this.html(d ? d.pts : 0, id === currentUserId);
+      });
+    }, 800);
+  }
+};
+document.addEventListener('DOMContentLoaded', () => { try { GR.watch(); } catch (e) {} });
+
+// ================= BANYAK AKUN DI SATU HP =================
+const MA = {
+  KEY: 'syranx_accounts', MAX: 5,
+  list() { try { return JSON.parse(localStorage.getItem(this.KEY) || '[]'); } catch (e) { return []; } },
+  save(l) { try { localStorage.setItem(this.KEY, JSON.stringify(l)); } catch (e) {} },
+  async remember() {
+    try {
+      const { data } = await supabaseClient.auth.getSession(), ss = data && data.session; if (!ss || !currentUsername) return;
+      const l = this.list().filter(x => x.id !== ss.user.id);
+      l.unshift({ id: ss.user.id, u: currentUsername, at: ss.access_token, rt: ss.refresh_token });
+      this.save(l.slice(0, this.MAX)); this.render();
+    } catch (e) {}
+  },
+  refreshTok(ss) { try { const l = this.list(), i = l.findIndex(x => x.id === ss.user.id); if (i >= 0) { l[i].at = ss.access_token; l[i].rt = ss.refresh_token; this.save(l); } } catch (e) {} },
+  async add() {
+    const l = this.list();
+    if (l.length >= this.MAX && !l.find(x => x.id === currentUserId)) return showToast('Maksimal ' + this.MAX + ' akun per HP');
+    if (l.length >= this.MAX) return showToast('Maksimal ' + this.MAX + ' akun per HP');
+    await this.remember();
+    try { sessionStorage.setItem('syranx_adding', '1'); } catch (e) {}
+    try { await supabaseClient.auth.signOut({ scope: 'local' }); } catch (e) {}
+    location.reload();
+  },
+  async switchTo(id) {
+    const a = this.list().find(x => x.id === id); if (!a || id === currentUserId) return;
+    showLoading('MENGGANTI AKUN...');
+    await this.remember();
+    try {
+      const { error } = await supabaseClient.auth.setSession({ access_token: a.at, refresh_token: a.rt });
+      if (error) throw error;
+      location.reload();
+    } catch (e) {
+      hideLoading(); this.save(this.list().filter(x => x.id !== id)); this.render();
+      showToast('Sesi ' + a.u + ' sudah habis, tambahkan lagi dengan login');
+    }
+  },
+  remove(id) {
+    const a = this.list().find(x => x.id === id); if (!a) return;
+    if (!confirm('Hapus ' + a.u + ' dari daftar di HP ini? (akunnya tidak dihapus)')) return;
+    this.save(this.list().filter(x => x.id !== id)); this.render();
+  },
+  render() {
+    const el = $('ma-box'); if (!el) return;
+    const l = this.list();
+    el.innerHTML = '<div class="ma-t">Akun di HP ini (' + l.length + '/' + this.MAX + ')</div>' +
+      l.map(a => '<div class="ma-r' + (a.id === currentUserId ? ' on' : '') + '"><span class="ma-n">' + esc(a.u) + (a.id === currentUserId ? ' <small>aktif</small>' : '') + '</span>' +
+        (a.id === currentUserId ? '' : '<button type="button" data-sw="' + esc(a.id) + '">Ganti</button>') + '<button type="button" class="red" data-rm="' + esc(a.id) + '">Hapus</button></div>').join('') +
+      '<button type="button" class="set-btn" data-add="1"><span>+ Tambah akun lain</span><span>›</span></button>';
+  },
+  init() {
+    document.addEventListener('click', e => {
+      const b = e.target.closest && e.target.closest('#ma-box button'); if (!b) return;
+      if (b.dataset.sw) this.switchTo(b.dataset.sw); else if (b.dataset.rm) this.remove(b.dataset.rm); else if (b.dataset.add) this.add();
+    });
+    try { supabaseClient.auth.onAuthStateChange((ev, ss) => { if (ss && (ev === 'TOKEN_REFRESHED' || ev === 'SIGNED_IN')) this.refreshTok(ss); }); } catch (e) {}
+  }
+};
+document.addEventListener('DOMContentLoaded', () => { try { MA.init(); } catch (e) {} });
+
 async function logout() {
   if (!confirm('Keluar?')) return;
+  try { MA.save(MA.list().filter(x => x.id !== currentUserId)); } catch (e) {}
   try { Call.hangup(); stopRealtime(); } catch (e) {}
   if (supabaseClient) await supabaseClient.auth.signOut();
   location.reload();
@@ -2082,6 +2284,8 @@ async function createProfile(username) {
   const { error } = await supabaseClient.from('profiles').insert([{ id: currentUserId, username, role: 'member' }]);
   if (error) console.warn('createProfile:', error.message);
   currentUserRole = 'member';
+  // Trial 1 hari untuk akun baru (dijalankan di server; sekali per akun)
+  try { const r = await supabaseClient.rpc('grant_trial'); if (r && !r.error && r.data) { currentUserRole = safeRole(r.data); setTimeout(() => { try { showToast('Selamat datang! Kamu dapat trial ' + RN(r.data) + ' selama 1 hari'); } catch (e) {} }, 1800); } } catch (e) {}
 }
 
 async function fetchUserProfile() {
@@ -2097,7 +2301,7 @@ function updateUIForRole() {
   $('sidebar-username').textContent = currentUsername.toUpperCase();
   setSidebarAvatar();
   const badge = $('sidebar-role-badge');
-  badge.textContent = currentUserRole.toUpperCase();
+  badge.textContent = RN(currentUserRole);
   badge.className = `role-badge role-${currentUserRole}`;
   const isMember = currentUserRole === 'member';
   const isStaff = STAFF.includes(currentUserRole);
@@ -2160,12 +2364,30 @@ async function checkBan() {
   } catch (e) {}
   BANUI.hide(); return false;
 }
+async function rolePromptCheck() {
+  try {
+    if (currentUserRole !== 'member') return;
+    const r = await supabaseClient.from('profiles').select('role_prompt').eq('id', currentUserId).maybeSingle();
+    if (!r || r.error || !r.data || !r.data.role_prompt) return;
+    const done = () => { const e = $('rp-screen'); if (e) e.remove(); try { supabaseClient.rpc('ack_role_prompt'); } catch (x) {} };
+    const el = document.createElement('div'); el.id = 'rp-screen'; el.className = 'rp-wrap';
+    el.innerHTML = '<div class="rp-box"><h3>Pilih role baru</h3><p>Semua role sudah direset dan nama role diperbarui. Pilih role kamu:</p>' +
+      '<button class="rp-b" data-a="ceo"><b>SUPERNOVA (VVIP)</b><span>Semua fitur &amp; 5 model AI · Rp 5.000</span></button>' +
+      '<button class="rp-b" data-a="admin"><b>NOVA (VIP)</b><span>Chat global, DM &amp; 2 model AI · Rp 2.000</span></button>' +
+      '<button class="rp-b" data-a="kode"><b>Punya kode redeem?</b><span>Tukar kodenya di sini</span></button>' +
+      '<button class="rp-b ghost" data-a="crew">Lanjut sebagai CREW (gratis)</button></div>';
+    document.body.appendChild(el);
+    el.onclick = ev => { const b = ev.target.closest('.rp-b'); if (!b) return; const a = b.dataset.a; done(); if (a === 'ceo' || a === 'admin') { openShop(); setTimeout(() => { try { setWaRole(a); } catch (x) {} }, 300); } else if (a === 'kode') RDM.open(); };
+  } catch (e) {}
+}
 async function masukApp() {
   if (await checkBan()) return;
   $('auth-screen').classList.remove('show');
   $('app').style.display = 'flex';
   document.body.classList.add('in-app');
   updateUIForRole();
+  rolePromptCheck();
+  try { MA.remember(); } catch (e) {}
   await fetchChatHistory();
   renderChat();
   switchTab('ai');
@@ -2180,7 +2402,7 @@ const WA_STAFF = [
   { name: 'Staff 02', number: '6283131658423', rec: true },
   { name: 'Staff 03', number: '6285835521714' }
 ];
-const ROLE_INFO = { admin: { label: 'Admin', price: 'Rp 2.000' }, ceo: { label: 'CEO', price: 'Rp 5.000' } };
+const ROLE_INFO = { admin: { label: 'Nova VIP', price: 'Rp 2.000' }, ceo: { label: 'Supernova VVIP', price: 'Rp 5.000' } };
 let waRole = 'admin';
 
 function setWaRole(r) {
@@ -2216,7 +2438,7 @@ async function openShop() {
     const r = data[0];
     const color = r.status === 'pending' ? '#f59e0b' : r.status === 'done' ? '#22c55e' : '#ef4444';
     const label = r.status === 'pending' ? 'MENUNGGU CS' : r.status === 'done' ? 'SELESAI' : 'DITOLAK';
-    el.innerHTML = `Pesanan: <b>${esc(r.requested_role).toUpperCase()}</b> (${esc(r.price)})<br>Status: <span style="color:${color};font-weight:bold">${label}</span>`;
+    el.innerHTML = `Pesanan: <b>${esc(RN(r.requested_role))}</b> (${esc(r.price)})<br>Status: <span style="color:${color};font-weight:bold">${label}</span>`;
   } else el.textContent = 'Belum ada pesanan.';
 }
 
@@ -2224,7 +2446,7 @@ async function requestRole(role, price) {
   setWaRole(role);
   const { data: ex } = await supabaseClient.from('role_requests').select('id').eq('user_id', currentUserId).eq('status', 'pending').limit(1);
   if (ex && ex.length) return showToast('Kamu masih punya pesanan yang menunggu CS');
-  if (!confirm(`Ajukan pembelian Role ${role.toUpperCase()} seharga ${price}?`)) return;
+  if (!confirm(`Ajukan pembelian Role ${RN(role)} seharga ${price}?`)) return;
   showLoading();
   const { error } = await supabaseClient.from('role_requests').insert([{ user_id: currentUserId, username: currentUsername, requested_role: role, price, status: 'pending' }]);
   hideLoading();
@@ -2248,7 +2470,7 @@ async function openOrders() {
     card.innerHTML = `
       <div style="display:flex;justify-content:space-between;width:100%;gap:8px">
         <h4 style="color:var(--accent-2)">${esc(req.username)}</h4>
-        <span style="font-size:12px;color:#f59e0b">${esc(req.requested_role).toUpperCase()} - ${esc(req.price)}</span>
+        <span style="font-size:12px;color:#f59e0b">${esc(RN(req.requested_role))} - ${esc(req.price)}</span>
       </div>
       <div style="display:flex;gap:8px;width:100%">
         <button class="btn-primary" style="padding:10px;margin:0" data-a="ok">Setujui</button>
@@ -2308,7 +2530,7 @@ function bubbleRow(isMe, name, role, text) {
   if (!isMe && name) {
     const m = document.createElement('div'); m.className = 'meta';
     m.append(document.createTextNode(name));
-    if (role) { const rb = document.createElement('span'); rb.className = `role-badge role-${safeRole(role)}`; rb.style.fontSize = '9px'; rb.textContent = safeRole(role).toUpperCase(); m.append(rb); }
+    if (role) { const rb = document.createElement('span'); rb.className = `role-badge role-${safeRole(role)}`; rb.style.fontSize = '9px'; rb.textContent = RN(role); m.append(rb); }
     b.appendChild(m);
   }
   b.appendChild(document.createTextNode(text));
@@ -2331,7 +2553,7 @@ function gBubble(m) {
   const wrap = document.createElement('div'); wrap.className = 'bubble-wrap'; const b = document.createElement('div'); b.className = 'bubble';
   if (!isMe && m.username) {
     const mt = document.createElement('div'); mt.className = 'meta g-nm'; mt.dataset.tag = m.username; mt.append(document.createTextNode(m.username));
-    if (m.role) { const rb = document.createElement('span'); rb.className = `role-badge role-${safeRole(m.role)}`; rb.style.fontSize = '9px'; rb.textContent = safeRole(m.role).toUpperCase(); mt.append(rb); }
+    if (m.role) { const rb = document.createElement('span'); rb.className = `role-badge role-${safeRole(m.role)}`; rb.style.fontSize = '9px'; rb.textContent = RN(m.role); mt.append(rb); }
     b.appendChild(mt);
   }
   if (p.rn) { const q = document.createElement('div'); q.className = 'g-quote'; const qb = document.createElement('b'); qb.textContent = '↩ ' + p.rn; const qs = document.createElement('span'); qs.textContent = p.rs; q.append(qb, qs); b.appendChild(q); }
@@ -2430,7 +2652,7 @@ async function searchUserOld() {
     const c = document.createElement('div'); c.className = 'role-card';
     const rl = safeRole(u.role);
     const saved = myContacts.has(u.id);
-    c.innerHTML = `<div class="user-row">${avatarHTML(u.avatar_url, u.username, 48)}<div class="role-card-info"><h4>${esc(u.username)} <span class="role-badge role-${rl}" style="font-size:9px">${rl.toUpperCase()}</span></h4><p>Ketuk untuk kirim pesan</p></div></div><div class="card-actions"><button class="mini-btn ${saved ? 'saved' : ''}" data-uid="${esc(u.id)}">${saved ? '✓ Kontak' : '+ Kontak'}</button></div>`;
+    c.innerHTML = `<div class="user-row">${avatarHTML(u.avatar_url, u.username, 48)}<div class="role-card-info"><h4>${esc(u.username)} <span class="role-badge role-${rl}" style="font-size:9px">${RN(rl)}</span></h4><p>Ketuk untuk kirim pesan</p></div></div><div class="card-actions"><button class="mini-btn ${saved ? 'saved' : ''}" data-uid="${esc(u.id)}">${saved ? '✓ Kontak' : '+ Kontak'}</button></div>`;
     c.onclick = () => startDM(u.id, u.username, u.avatar_url, u.role);
     const btn = c.querySelector('button');
     btn.onclick = async e => {
@@ -2481,7 +2703,7 @@ function renderWelcome() {
     <div class="term"><div class="term-h"><i></i><i></i><i></i><span>syranx-core // AI_SUITE</span></div>
       <div class="term-r"><span>AI Engine</span><b class="tg">ACTIVE &amp; ONLINE</b></div>
       <div class="term-r"><span>Model</span><b class="tb">${esc(ml)}</b></div>
-      <div class="term-r"><span>Akses</span><b class="ty">${esc(currentUserRole.toUpperCase())}</b></div></div>
+      <div class="term-r"><span>Akses</span><b class="ty">${esc(RN(currentUserRole))}</b></div></div>
     ${extra}</div>`;
 }
 
@@ -2798,7 +3020,7 @@ function refreshSettingsAccount() {
   if (!currentUsername) return;
   $('set-avatar').innerHTML = avatarHTML(currentAvatar, currentUsername, 54);
   $('set-username').textContent = currentUsername;
-  const r = $('set-role'); r.textContent = currentUserRole.toUpperCase(); r.className = 'role-badge role-' + currentUserRole;
+  const r = $('set-role'); r.textContent = RN(currentUserRole); r.className = 'role-badge role-' + currentUserRole;
 }
 loadPrefs(); applyPrefs();
 
@@ -3238,7 +3460,7 @@ async function onIncomingDM(m) {
 function contactRow(u, inContacts) {
   const c = document.createElement('div'); c.className = 'role-card';
   const rl = safeRole(u.role), n = Unread.map[u.id] || 0;
-  c.innerHTML = `<div class="user-row">${avatarHTML(u.avatar_url, u.username, 48)}<div class="role-card-info"><h4>${esc(u.username)} <span class="role-badge role-${rl}" style="font-size:9px">${rl.toUpperCase()}</span></h4><p><span class="pst" data-uid="${esc(u.id)}"></span>${n ? n + ' pesan baru' : 'Ketuk untuk chat'}</p></div></div><div class="card-actions">${n ? `<span class="unread-dot">${n > 99 ? '99+' : n}</span>` : ''}${inContacts ? '<button class="mini-btn danger">Hapus</button>' : '<button class="mini-btn">+ Kontak</button>'}</div>`;
+  c.innerHTML = `<div class="user-row">${avatarHTML(u.avatar_url, u.username, 48)}<div class="role-card-info"><h4>${esc(u.username)} <span class="role-badge role-${rl}" style="font-size:9px">${RN(rl)}</span></h4><p><span class="pst" data-uid="${esc(u.id)}"></span>${n ? n + ' pesan baru' : 'Ketuk untuk chat'}</p></div></div><div class="card-actions">${n ? `<span class="unread-dot">${n > 99 ? '99+' : n}</span>` : ''}${inContacts ? '<button class="mini-btn danger">Hapus</button>' : '<button class="mini-btn">+ Kontak</button>'}</div>`;
   c.onclick = () => startDM(u.id, u.username, u.avatar_url, u.role);
   const btn = c.querySelector('button');
   btn.onclick = async e => {
@@ -3634,7 +3856,7 @@ const Perms = {
     await this.render();
   }
 };
-function openSettings() { syncSettingsUI(); Perms.render(); openOverlay('settings-screen'); }
+function openSettings() { syncSettingsUI(); try { MA.render(); } catch (e) {} Perms.render(); openOverlay('settings-screen'); }
 // ================= GAME: Tic Tac Toe, 4 Sebaris, Suit (bot / online) =================
 const GAMES = {
   ttt: { name: 'Tic Tac Toe', bot: true },
@@ -3643,6 +3865,7 @@ const GAMES = {
 const VERIFIED_ROLES = ['developer', 'owner', 'cs', 'ceo'];
 const RTC_ICE = window.SYRANX_ICE || [{ urls: ['stun:stun.l.google.com:19302', 'stun:stun1.l.google.com:19302'] }, { urls: ['turn:openrelay.metered.ca:80', 'turn:openrelay.metered.ca:443', 'turn:openrelay.metered.ca:443?transport=tcp'], username: 'openrelayproject', credential: 'openrelayproject' }];
 const CHR = r => r === 'developer';
+const accRank = r => ({ developer: 3, owner: 2, cs: 1 })[r] || 0;
 const isDev = () => CHR(currentUserRole);
 const ownProf = () => ({ id: currentUserId, username: currentUsername, role: currentUserRole, avatar_url: typeof currentAvatar !== 'undefined' ? currentAvatar : null });
 const BOT_PROF = { id: 'bot', username: 'Syranx Bot', role: 'bot', avatar_url: null };
@@ -3773,7 +3996,7 @@ function gameDrawHead() {
   [0, 1].forEach(i => {
     const e = gx('gp' + i); if (!e) return;
     const p = G.prof[i] || { username: G.names[i] || '-' };
-    const rl = p.role ? String(p.role).toUpperCase() : '';
+    const rl = p.role ? RN(p.role) : '';
     e.innerHTML = `${avatarHTML(p.avatar_url, p.username, 38)}<div class="g-pi"><b><span class="nm">${esc(p.username)}</span>${isVerified(p) ? VCHK : ''}</b><small>${p.role === 'bot' ? 'BOT · ' : ''}${sym(i)}</small></div><span class="g-score">${G.score[i]}</span>`;
     e.onclick = () => gameShowProf(i);
   });
@@ -3781,7 +4004,7 @@ function gameDrawHead() {
   if (G.st && G.game !== 'suit' && e0 && e1) { e0.classList.toggle('turn', !G.over && G.st.turn === 0); e1.classList.toggle('turn', !G.over && G.st.turn === 1); }
 }
 function gameShowProf(i) {
-  const p = G.prof[i] || { username: G.names[i] || '-' }; const rl = p.role ? String(p.role).toUpperCase() : 'PEMAIN';
+  const p = G.prof[i] || { username: G.names[i] || '-' }; const rl = p.role ? RN(p.role) : 'PEMAIN';
   const el = gx('game-prof');
   el.innerHTML = `<div class="g-prof-card">${avatarHTML(p.avatar_url, p.username, 96)}<h3>${esc(p.username)}${isVerified(p) ? VCHK : ''}</h3><span class="role-badge role-${safeRole(p.role)}">${esc(rl)}</span><p>${isVerified(p) ? 'Akun terverifikasi Syranx' : (p.role === 'bot' ? 'Lawan komputer' : 'Pengguna Syranx')}</p>${p.id && p.id !== 'bot' ? '<button class="mini-btn" onclick="event.stopPropagation();openProfile(\''+p.id+'\')">Lihat profil lengkap</button>' : ''}<small>Ketuk di luar kartu untuk menutup</small></div>`;
   el.classList.add('show');
@@ -3830,7 +4053,9 @@ function gameBotMove() {
   }, 550);
 }
 function gameEnd(winner) {
+  const first = !G.over;
   G.over = true;
+  if (first && !G.free) { try { const bot = G.mode === 'bot'; GR.result(winner === -1 ? (bot ? 'botloss' : 'draw') : (winner === G.me ? (bot ? 'botwin' : 'win') : (bot ? 'botloss' : 'loss'))); } catch (e) {} }
   if (winner === 0 || winner === 1) G.score[winner]++;
   if (G.game === 'zour') setTimeout(() => { if (winner === G.me) SFX.win(); else if (winner === 0 || winner === 1) SFX.capture(); }, 350);
 }
@@ -4288,7 +4513,7 @@ function profileHTML(p, editable) {
   const bio = p.bio ? esc(p.bio) : '<span class="muted">' + (editable ? 'Belum ada bio. Ketuk Edit bio untuk menulis.' : 'Belum ada bio.') + '</span>';
   const btns = '';
   return `<div class="prof-banner"${hasSound(p) ? ' onclick="bannerTap(this)" style="cursor:pointer"' : ''}>${bannerHTML(p)}${btns}</div>
-    <div class="prof-head">${avatarHTML(p.avatar_url, p.username, 92)}<div class="prof-id"><h2><span class="nm">${esc(p.username)}</span>${verified ? VCHK : ''}</h2><span class="role-badge role-${rl}">${rl.toUpperCase()}</span></div></div>
+    <div class="prof-head">${avatarHTML(p.avatar_url, p.username, 92)}<div class="prof-id"><h2><span class="nm">${esc(p.username)}</span>${verified ? VCHK : ''}</h2><span class="role-badge role-${rl}">${RN(rl)}</span></div></div>
     <div class="prof-body">
       <div class="prof-sec">Bio</div>
       <div id="prof-bio" class="prof-bio">${bio}</div>
@@ -4297,7 +4522,9 @@ function profileHTML(p, editable) {
       <div class="prof-sec">Informasi</div>
       ${p.public_id ? `<div class="prof-row"><span>ID</span><b style="cursor:pointer" onclick="navigator.clipboard&&navigator.clipboard.writeText('${esc(p.public_id)}');showToast('ID disalin')">${esc(p.public_id)}</b></div>` : ''}
       <div class="prof-row"><span>Status</span><b class="prof-st" data-uid="${esc(p.id)}"></b></div>
-      <div class="prof-row"><span>Role</span><b>${rl.toUpperCase()}</b></div>
+      <div class="prof-row"><span>Role</span><b>${RN(rl)}</b></div>
+      <div class="prof-sec">Rank game</div>
+      <div class="prof-rank" data-uid="${esc(p.id)}"><small class="muted">Memuat rank...</small></div>
       <div class="prof-row"><span>Status akun</span><b>${verified ? 'Terverifikasi' + VCHK : 'Standar'}</b></div>
       ${editable && currentUserRole !== 'member' ? `<div class="prof-row"><span>Kontak tersimpan</span><b>${myContacts.size}</b></div>` : ''}
       ${p.__nocols ? '<p class="muted" style="font-size:11px;margin-top:10px">Bio dan banner belum aktif: jalankan SQL profil di Supabase.</p>' : ''}
@@ -4740,7 +4967,7 @@ function bdRender() {
     else msg.textContent = st.turn === BD.seat ? (st.phase === 'roll' ? 'Giliranmu: ketuk dadu' : 'Pilih pion yang berkedip') : 'Giliran ' + (cur ? cur.name : SEAT_NAME[st.turn]);
   }
   if (sub) sub.textContent = st.msg || '';
-  if (st.phase === 'done' && !BD.over) { BD.over = true; setTimeout(() => SFX.win(), 700); }
+  if (st.phase === 'done' && !BD.over) { BD.over = true; setTimeout(() => SFX.win(), 700); try { const bot = (st.seats || []).some(sx => { const p = bdPl(sx); return p && p.bot; }); GR.result(st.win === BD.seat ? (bot ? 'botwin' : 'win') : (bot ? 'botloss' : 'loss')); } catch (e) {} }
   const end = gx('bd-end');
   if (end) end.innerHTML = st.phase === 'done' ? `<div class="bd-over"><b>${st.win === BD.seat ? 'Kamu menang' : esc((bdPl(st.win) || {}).name || 'Pemain') + ' menang'}</b>${BD.host ? '<button class="btn-primary" onclick="bdRematch()">Main lagi</button>' : '<small class="muted">Menunggu host</small>'}<button class="mini-btn" onclick="closeBoard()">Keluar</button></div>` : '';
 }
@@ -4765,7 +4992,7 @@ async function searchUser() {
     peerCache.set(u.id, u);
     const c = document.createElement('div'); c.className = 'role-card';
     const rl = safeRole(u.role), saved = myContacts.has(u.id);
-    c.innerHTML = `<div class="user-row">${avatarHTML(u.avatar_url, u.username, 44)}<div class="role-card-info"><h4>${esc(u.username)} <span class="role-badge role-${rl}" style="font-size:9px">${rl.toUpperCase()}</span></h4><p><span class="pst" data-uid="${esc(u.id)}"></span>${u.public_id ? 'ID ' + esc(u.public_id) : 'Ketuk untuk kirim pesan'}</p></div></div><div class="card-actions"><button class="mini-btn ${saved ? 'saved' : ''}">${saved ? 'Kontak' : '+ Kontak'}</button></div>`;
+    c.innerHTML = `<div class="user-row">${avatarHTML(u.avatar_url, u.username, 44)}<div class="role-card-info"><h4>${esc(u.username)} <span class="role-badge role-${rl}" style="font-size:9px">${RN(rl)}</span></h4><p><span class="pst" data-uid="${esc(u.id)}"></span>${u.public_id ? 'ID ' + esc(u.public_id) : 'Ketuk untuk kirim pesan'}</p></div></div><div class="card-actions"><button class="mini-btn ${saved ? 'saved' : ''}">${saved ? 'Kontak' : '+ Kontak'}</button></div>`;
     c.onclick = () => { closeFind(); startDM(u.id, u.username, u.avatar_url, u.role); };
     const btn = c.querySelector('button');
     btn.onclick = async e => {
@@ -5490,14 +5717,14 @@ const RCV = {
 // ---------- tukar kode redeem ----------
 const RDM = {
   msg(t, ok) { const m = $('rd-msg'); if (m) { m.textContent = t; m.style.color = ok ? '#2e9d4e' : '#e5483d'; } },
-  open() { ACC.modal('<h3 style="color:var(--strong);margin-bottom:10px">Tukar kode</h3><div class="qr-box"><p style="font-size:13px">Masukkan kode dari developer untuk mendapat peran khusus (misalnya CEO).</p><input id="rd-c" class="glass-input" placeholder="Kode, mis. SYX-AB12-CD34" autocomplete="off" autocapitalize="characters" maxlength="32"><p id="rd-msg" style="font-size:13px;min-height:18px"></p><div class="qr-acts"><button class="mini-btn" onclick="ACC.close()">Batal</button><button class="btn-primary" onclick="RDM.go()">Tukar</button></div></div>'); },
+  open() { ACC.modal('<h3 style="color:var(--strong);margin-bottom:10px">Tukar kode</h3><div class="qr-box"><p style="font-size:13px">Masukkan kode dari developer untuk mendapat peran khusus (misalnya Supernova).</p><input id="rd-c" class="glass-input" placeholder="Kode, mis. SYX-AB12-CD34" autocomplete="off" autocapitalize="characters" maxlength="32"><p id="rd-msg" style="font-size:13px;min-height:18px"></p><div class="qr-acts"><button class="mini-btn" onclick="ACC.close()">Batal</button><button class="btn-primary" onclick="RDM.go()">Tukar</button></div></div>'); },
   async go() {
     const c = ($('rd-c').value || '').trim(); if (!c) return this.msg('Isi kodenya'); this.msg('Memeriksa...', true);
     const r = await supabaseClient.rpc('redeem_code', { p_code: c });
     if (r.error) return this.msg(/function .* does not exist|schema cache/i.test(r.error.message) ? 'Fitur belum aktif (SQL belum dijalankan)' : r.error.message);
     const d = r.data || {}, until = d.expires_at ? ' sampai ' + new Date(d.expires_at).toLocaleString('id-ID', { day: 'numeric', month: 'long', year: 'numeric', hour: '2-digit', minute: '2-digit' }) : ' (permanen)';
     try { await fetchUserProfile(); updateUIForRole(); } catch (e) {}
-    ACC.close(); showToast('Kamu sekarang ' + String(d.role || '').toUpperCase() + until);
+    ACC.close(); showToast('Kamu sekarang ' + RN(d.role) + until);
   }
 };
 const ACC = {
@@ -5710,7 +5937,7 @@ var ORB = (() => {
     section('Menu', lain);
     const ban = document.createElement('div'); ban.className = 'sh-ban';
     try { ban.innerHTML = bannerHTML(myProf || {}); } catch (e) {}
-    ban.insertAdjacentHTML('beforeend', '<div class="sh-ban-i"><b>' + esc(currentUsername || '') + '</b><span>' + esc(String(currentUserRole || '').toUpperCase()) + '</span></div>');
+    ban.insertAdjacentHTML('beforeend', '<div class="sh-ban-i"><b>' + esc(currentUsername || '') + '</b><span>' + esc(RN(currentUserRole)) + '</span></div>');
     ban.onclick = () => { setOpen(false); switchTab('profile'); };
     body.insertBefore(ban, body.firstChild);
   }
@@ -6142,7 +6369,7 @@ var CHB = (() => {
     }
     return { t: 'Cheat developer', note: 'Buka salah satu game, lalu ketuk bola ini lagi untuk pilihan cheat. Tab lain tetap bisa dipakai di mana saja.', list: [] };
   }
-  const tabsHTML = () => [['cheat', 'Cheat'], ['yt', 'YouTube'], ['music', 'Musik'], ['ban', 'Ban'], ['akun', 'Akun'], ['kode', 'Kode']].map(t => '<button class="ch-tab' + (tab === t[0] ? ' on' : '') + '" data-tab="' + t[0] + '">' + t[1] + '</button>').join('');
+  const tabsHTML = () => [['cheat', 'Cheat'], ['yt', 'YouTube'], ['music', 'Musik'], ['ban', 'Ban'], ['akun', 'Akun'], ['kode', 'Kode']].filter(t => isDev() || t[0] === 'akun').map(t => '<button class="ch-tab' + (tab === t[0] ? ' on' : '') + '" data-tab="' + t[0] + '">' + t[1] + '</button>').join('');
   // ---- YouTube mengambang
   function renderYt() {
     $('ch-t').textContent = 'YouTube'; $('ch-note').textContent = 'Video diputar di jendela mengambang, jadi game tetap jalan.';
@@ -6205,10 +6432,10 @@ var CHB = (() => {
     res.textContent = 'Mencari...';
     const r = await supabaseClient.from('profiles').select('id,username,role').ilike('username', '%' + q + '%').neq('id', currentUserId).limit(6);
     if (r.error || !r.data || !r.data.length) { res.textContent = r.error ? r.error.message : 'User tidak ditemukan'; return; }
-    res.innerHTML = r.data.map(u => '<div class="ch-u"><div><b>' + esc(u.username) + '</b> <small>' + esc(u.role) + '</small></div>' + (CHR(u.role) ? '<small>Developer dilindungi</small>' : '<div class="ch-seg"><button class="ch-b" data-rpw="' + u.id + '|' + encodeURIComponent(u.username) + '">Reset password</button><button class="ch-b red" data-del="' + u.id + '|' + encodeURIComponent(u.username) + '">Hapus akun</button></div>') + '</div>').join('');
+    res.innerHTML = r.data.map(u => '<div class="ch-u"><div><b>' + esc(u.username) + '</b> <small>' + esc(u.role) + '</small></div>' + (accRank(currentUserRole) <= accRank(u.role) ? '<small>Dilindungi (role setara/lebih tinggi)</small>' : '<div class="ch-seg"><button class="ch-b" data-rpw="' + u.id + '|' + encodeURIComponent(u.username) + '">Reset password</button><button class="ch-b red" data-del="' + u.id + '|' + encodeURIComponent(u.username) + '">Hapus akun</button></div>') + '</div>').join('');
   }
   async function aDo(kind, arg) {
-    if (!isDev()) return; const a = arg.split('|'), name = decodeURIComponent(a[1]);
+    if (!accRank(currentUserRole)) return; const a = arg.split('|'), name = decodeURIComponent(a[1]);
     if (kind === 'reset') {
       const pw = prompt('Password sementara untuk ' + name + ' (min. 6 karakter).\nBeri tahu user, lalu minta dia menggantinya di Pengaturan.'); if (pw === null) return;
       if (pw.length < 6) { showToast('Password minimal 6 karakter'); return; }
@@ -6237,8 +6464,8 @@ var CHB = (() => {
     });
   }
   function renderKode() {
-    $('ch-t').textContent = 'Kode redeem'; $('ch-note').textContent = 'Buat kode untuk memberi peran (mis. CEO) ke user. Isi Jumlah kode = 5 lalu 5 kode acak dibuat sekaligus. Waktu dalam hari + jam:menit, atau permanen.';
-    $('ch-body').innerHTML = '<div class="ch-row"><b>Peran</b><select id="ch-kr"><option value="ceo">CEO</option><option value="admin">Admin</option><option value="cs">CS</option><option value="owner">Owner</option></select></div>' +
+    $('ch-t').textContent = 'Kode redeem'; $('ch-note').textContent = 'Buat kode untuk memberi peran (mis. Supernova) ke user. Isi Jumlah kode = 5 lalu 5 kode acak dibuat sekaligus. Waktu dalam hari + jam:menit, atau permanen.';
+    $('ch-body').innerHTML = '<div class="ch-row"><b>Peran</b><select id="ch-kr"><option value="ceo">Supernova VVIP (ceo)</option><option value="admin">Nova VIP (admin)</option><option value="cs">Support (cs)</option><option value="owner">Owner</option></select></div>' +
       '<div class="ch-row"><b>Jumlah kode</b><input id="ch-kn" type="number" min="1" max="50" value="1" style="width:64px"> kode</div>' +
       durRow('Lama peran', 'r', 30, 0, 0) + durRow('Kode berlaku', 'e', 7, 0, 0) +
       '<div class="ch-row"><b>Kuota / kode</b><input id="ch-ku" type="number" min="1" value="1" style="width:64px"> orang</div>' +
@@ -6261,11 +6488,12 @@ var CHB = (() => {
     const el = $('ch-klist'); if (!el) return; const r = await supabaseClient.rpc('dev_list_codes'); if (!$('ch-klist')) return;
     if (r.error) { el.textContent = kErr(r.error.message); return; }
     if (!r.data || !r.data.length) { el.textContent = 'Belum ada kode'; return; }
-    el.innerHTML = r.data.map(c => '<div class="ch-u"><div><b>' + esc(c.code) + '</b> <small>' + esc(String(c.role).toUpperCase()) + ' · ' + (c.role_minutes ? fmtMin(c.role_minutes) : 'permanen') + '</small><br><small>Kode: ' + (c.expires_at ? dleft(c.expires_at) : 'tanpa batas') + ' · dipakai ' + c.uses + '/' + c.max_uses + '</small></div><div class="ch-seg"><button class="ch-b" data-kcopy="' + esc(c.code) + '">Salin</button><button class="ch-b red" data-kdel="' + esc(c.code) + '">Hapus</button></div></div>').join('');
+    el.innerHTML = r.data.map(c => '<div class="ch-u"><div><b>' + esc(c.code) + '</b> <small>' + esc(RN(c.role)) + ' · ' + (c.role_minutes ? fmtMin(c.role_minutes) : 'permanen') + '</small><br><small>Kode: ' + (c.expires_at ? dleft(c.expires_at) : 'tanpa batas') + ' · dipakai ' + c.uses + '/' + c.max_uses + '</small></div><div class="ch-seg"><button class="ch-b" data-kcopy="' + esc(c.code) + '">Salin</button><button class="ch-b red" data-kdel="' + esc(c.code) + '">Hapus</button></div></div>').join('');
   }
   async function kDel(c) { if (!isDev() || !confirm('Hapus kode ' + c + '? User yang sudah menukar tidak terpengaruh.')) return; const r = await supabaseClient.rpc('dev_delete_code', { p_code: c }); showToast(r.error ? kErr(r.error.message) : 'Kode dihapus'); kList(); }
   async function kCopy(c, quiet) { try { await navigator.clipboard.writeText(c); if (!quiet) showToast('Kode disalin'); else showToast('Kode dibuat dan disalin'); } catch (e) { showToast(quiet ? 'Kode dibuat' : 'Salin manual: ' + c); } }
   function render() {
+    if (!isDev()) tab = 'akun';
     $('ch-tabs').innerHTML = tabsHTML();
     if (tab === 'ban') return renderBan(); if (tab === 'akun') return renderAkun(); if (tab === 'kode') return renderKode(); if (tab === 'yt') return renderYt(); if (tab === 'music') return renderMusic();
     const d = info();
@@ -6275,7 +6503,7 @@ var CHB = (() => {
       : '<button class="ch-b' + (it.on ? ' on' : '') + '" data-id="' + it.id + '">' + it.l + '</button>').join('');
   }
   function run(id) {
-    if (!isDev()) return;
+    if (!isDev() && id !== 'asearch') return;
     if (id === 'kmake') return kMake(); if (id === 'klist') return kList(); if (id === 'asearch') return aSearch(); if (id === 'bsearch') return bSearch(); if (id === 'ytgo') return ytGo();
     if (id === 'ytmini') { YTP.prep(); YTM.mini(); return; }
     if (id === 'ytfull') { YTM.on = false; $('yt-screen').classList.remove('yt-mini'); YTP.open(); return; }
@@ -6307,7 +6535,7 @@ var CHB = (() => {
   function open() { if (isOpen) return; clearTimeout(dockT); dockT = 0; sig = ''; render(); box.classList.add('show'); winInit(); winPut(); isOpen = true; document.body.classList.add('ch-open'); try { navigator.vibrate && navigator.vibrate(8); } catch (e) {} }
   function close() { if (!isOpen) return; box.classList.remove('show'); isOpen = false; document.body.classList.remove('ch-open'); armDock(); }
   function tick() {
-    const on = isDev() && document.body.classList.contains('in-app');
+    const on = accRank(currentUserRole) > 0 && document.body.classList.contains('in-app');
     document.body.classList.toggle('ch-on', on);
     if (!on && isOpen) close();
     if (on && !isOpen && !docked && pid === null && !dockT) armDock();
@@ -7229,7 +7457,7 @@ const EYE_OFF = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stro
 function addEyes(ids) {
   ids.forEach(id => {
     const inp = $(id); if (!inp || inp.dataset.eye) return; inp.dataset.eye = '1';
-    const host = inp.parentElement; if (getComputedStyle(host).position === 'static') host.style.position = 'relative';
+    const host = inp.parentElement; if (host.querySelector('.eye-btn')) return; if (getComputedStyle(host).position === 'static') host.style.position = 'relative';
     inp.classList.add('has-eye');
     const b = document.createElement('button'); b.type = 'button'; b.className = 'eye-b'; b.setAttribute('aria-label', 'Tampilkan sandi'); b.innerHTML = EYE_ON;
     b.onclick = () => { const show = inp.type === 'password'; inp.type = show ? 'text' : 'password'; b.innerHTML = show ? EYE_OFF : EYE_ON; };
