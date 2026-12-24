@@ -105,6 +105,7 @@
   .role-cs { background:rgba(16,185,129,.2); color:#34d399; border:1px solid var(--badge-cs); }
   .role-admin { background:rgba(139,92,246,.22); color:#c4b5fd; border:1px solid var(--badge-admin); }
   .role-ceo { background:rgba(236,72,153,.2); color:#f9a8d4; border:1px solid var(--badge-ceo); }
+  .role-trial { background:rgba(34,197,94,.2); color:#86efac; border:1px solid #22c55e; }
   .role-member { background:rgba(156,163,175,.18); color:#d1d5db; border:1px solid var(--badge-member); }
   .verified-badge { color:var(--verified-blue); width:16px; height:16px; }
 
@@ -945,7 +946,7 @@ h1,h2,h3,h4,.header-title,.np-title,.tool-card,.call-name{font-family:'Outfit','
 /* ---------- badge role ---------- */
 .role-badge{border:1.5px solid var(--ink) !important;color:var(--ink) !important;font-weight:800;box-shadow:1px 1px 0 var(--ink)}
 .role-developer{background:#ffd6d3 !important}.role-owner{background:#ffe9b8 !important}.role-cs{background:#c9f4dc !important}
-.role-admin{background:#e3d9ff !important}.role-ceo{background:#ffd3ea !important}.role-member{background:#e6e8ee !important}
+.role-admin{background:#e3d9ff !important}.role-ceo{background:#ffd3ea !important}.role-trial{background:#d4f7df !important;color:#14532d !important}.role-member{background:#e6e8ee !important}
 .av{background:var(--blue) !important;border:var(--bw) solid var(--ink) !important;color:#fff !important}
 
 /* ---------- AUTH ---------- */
@@ -1209,6 +1210,12 @@ input[type=range]::-moz-range-thumb{background:var(--blue) !important;border:var
   .gr-logo svg { width:100%; height:100%; }
   .gr-t { display:flex; flex-direction:column; line-height:1.25; } .gr-t b { font-size:15px; } .gr-t small, .gr-n { font-size:11px; opacity:.75; }
   .gr-bar { height:8px; border-radius:6px; background:rgba(128,128,128,.25); overflow:hidden; margin:7px 0 3px; } .gr-bar i { display:block; height:100%; border-radius:6px; }
+  .gr-lb { display:flex; align-items:center; gap:9px; padding:7px 9px; border-radius:12px; margin-bottom:5px; background:rgba(128,128,128,.12); }
+  .gr-lb.me { outline:2px solid #ffd93b; background:rgba(255,217,59,.16); }
+  .gr-no { width:26px; text-align:center; font-weight:800; font-size:14px; } .gr-no.n1 { color:#fbbf24; } .gr-no.n2 { color:#cbd5e1; } .gr-no.n3 { color:#d97706; }
+  .gr-nm { flex:1; display:flex; flex-direction:column; line-height:1.2; min-width:0; font-weight:700; overflow:hidden; text-overflow:ellipsis; } .gr-nm small { font-size:11px; font-weight:700; }
+  #gr-list { max-height:55vh; overflow:auto; }
+  #uname-screen .un-f { position:relative; } #uname-screen .un-f input.has-eye { padding-right:46px; } #uname-screen .un-f .eye-b { color:#111; }
 </style><style id="theme-common">
 /* ===== PERFORMA ===== */
 #chat,.chat-area,.dm-scroll,.overlay-content,#sh-body,.prof-scroll{overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
@@ -1345,6 +1352,28 @@ body.ay-on #ch-ball .ch-in,body.ay-on #ch-ball .ch-in::before{animation:none}
 #ch-panel.min{padding:8px 12px;width:min(230px,calc(100vw - 16px))}
 .g-reply{display:flex;align-items:center;gap:8px;margin:0 4px 6px;padding:6px 8px 6px 10px;border:2px solid #0b1020;border-left-width:5px;border-radius:12px;background:#eef2ff;color:#0b1020;font-size:12px}
 .g-reply[hidden],.g-ment[hidden]{display:none}
+.row .bubble.stk{background:none !important;border:0 !important;box-shadow:none !important;padding:0 !important;-webkit-backdrop-filter:none !important;backdrop-filter:none !important}
+.stk-box{position:relative;width:150px;height:150px;display:block}
+.stk-box img,.stk-box video{width:150px;height:150px;object-fit:contain;display:block;background:none}
+.stk-snd{position:absolute;right:4px;bottom:4px;width:30px;height:30px;border-radius:50%;border:2px solid #0b1020;background:#fff;color:#0b1020;display:flex;align-items:center;justify-content:center;padding:0}
+.q-dm{border-left:4px solid #2557f5;background:rgba(37,87,245,.12);border-radius:8px;padding:4px 8px;margin-bottom:5px;font-size:12px;max-width:240px}
+.q-dm b{display:block;color:#2557f5;font-size:11px}.q-dm span{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;opacity:.85}
+.user .q-dm{background:rgba(255,255,255,.22);border-left-color:#fff}.user .q-dm b{color:#fff}
+.stk-ov{position:fixed;inset:0;z-index:2500;background:rgba(0,0,0,.55);display:none;align-items:flex-end;justify-content:center}
+.stk-ov.show{display:flex}
+.stk-sheet{width:100%;max-width:560px;max-height:82vh;overflow:auto;background:#fff;color:#0b1020;border:3px solid #0b1020;border-radius:22px 22px 0 0;padding:14px}
+.stk-sheet h3{margin:0 0 10px;font-size:16px;display:flex;align-items:center;justify-content:space-between}
+.stk-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:12px}
+.stk-it{position:relative;aspect-ratio:1;border:2px solid #0b1020;border-radius:12px;background:#eef2ff;display:flex;align-items:center;justify-content:center;font-size:36px;padding:0;overflow:hidden}
+.stk-it img,.stk-it video{width:100%;height:100%;object-fit:contain;pointer-events:none}
+.stk-it .x{position:absolute;top:2px;right:2px;width:20px;height:20px;border-radius:50%;background:#ff4d4d;color:#fff;font-size:13px;line-height:20px;text-align:center;border:1.5px solid #0b1020}
+.stk-btns{display:flex;gap:8px;margin-bottom:12px}
+.stk-btns button,.stk-sheet .pri{flex:1;padding:10px;border:2px solid #0b1020;border-radius:12px;background:#ffd93b;font-weight:700;color:#0b1020;font-size:13px}
+.stk-sheet .pri{background:#2557f5;color:#fff;width:100%}
+.stk-prev{width:240px;height:240px;margin:0 auto 10px;border:2px dashed #0b1020;border-radius:14px;background:repeating-conic-gradient(#e5e7eb 0 25%,#fff 0 50%) 0 0/20px 20px;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.stk-prev canvas{width:240px;height:240px}
+.stk-row{display:flex;gap:8px;align-items:center;margin:8px 0;font-size:13px}.stk-row input[type=range]{flex:1}
+
 .g-reply div{flex:1;min-width:0}.g-reply b{display:block;font-size:12px;color:#2557f5}
 .g-reply span{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;opacity:.8}
 .g-reply button{width:26px;height:26px;border:2px solid #0b1020;border-radius:9px;background:#fff;font-size:15px;line-height:1;padding:0;color:#0b1020}
@@ -1537,6 +1566,8 @@ select.glass-input{appearance:auto}
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>Pengaturan</button>
     <button class="menu-item" onclick="closeSidebar(); RDM.open()">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12v8H4v-8"/><path d="M2 7h20v5H2z"/><path d="M12 22V7"/><path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"/><path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"/></svg>Tukar Kode</button>
+    <button class="menu-item" onclick="closeSidebar(); GR.board()">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/></svg>Peringkat Rank</button>
     <div class="menu-divider"></div>
     <button class="menu-item" onclick="hapusRiwayatFromMenu()">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>Hapus Riwayat AI</button>
@@ -1578,11 +1609,11 @@ select.glass-input{appearance:auto}
   <div class="overlay-content">
     <p style="color:var(--text-2);font-size:13px;margin-bottom:20px;text-align:center">Pilih role yang ingin kamu beli. Pesanan akan langsung masuk ke CS (Pais).</p>
     <div class="role-card" onclick="requestRole('admin','Rp 2.000')">
-      <div class="role-card-info"><h4>Role Nova (VIP)</h4><p>Bisa chat global, DM & 2 pilihan model AI. (Tanpa Tools)</p></div>
+      <div class="role-card-info"><h4>Role NEW (VIP)</h4><p>Bisa chat global, DM & 2 pilihan model AI. (Tanpa Tools)</p></div>
       <div class="role-price">Rp 2.000</div>
     </div>
     <div class="role-card" onclick="requestRole('ceo','Rp 5.000')">
-      <div class="role-card-info"><h4>Role Supernova (VVIP)</h4><p>Semua fitur terbuka & 5 pilihan model AI.</p></div>
+      <div class="role-card-info"><h4>Role ALL IN (Full Akses)</h4><p>Semua fitur terbuka & 5 pilihan model AI.</p></div>
       <div class="role-price" style="color:#ec4899">Rp 5.000</div>
     </div>
     <button class="set-btn" style="width:100%;max-width:420px;margin-top:8px" onclick="RDM.open()"><span>Punya kode redeem? Tukar di sini</span><span>›</span></button>
@@ -1590,8 +1621,8 @@ select.glass-input{appearance:auto}
       <h4>Kelamaan nunggu CS?</h4>
       <p>Chat staff langsung lewat WhatsApp. Pilih role dulu, lalu pilih staff. Pesan otomatis terisi, kamu tinggal tekan kirim di WhatsApp.</p>
       <div class="wa-chips">
-        <button class="wa-chip active" id="wa-chip-admin" onclick="setWaRole('admin')">Nova VIP · Rp 2.000</button>
-        <button class="wa-chip" id="wa-chip-ceo" onclick="setWaRole('ceo')">Supernova VVIP · Rp 5.000</button>
+        <button class="wa-chip active" id="wa-chip-admin" onclick="setWaRole('admin')">NEW VIP · Rp 2.000</button>
+        <button class="wa-chip" id="wa-chip-ceo" onclick="setWaRole('ceo')">ALL IN · Rp 5.000</button>
       </div>
       <div id="wa-staff-list"></div>
     </div>
@@ -1837,15 +1868,19 @@ select.glass-input{appearance:auto}
     <button class="icon-btn call-btn" onclick="Call.start(false)" aria-label="Telepon suara"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg></button>
   </div>
   <div id="dm-chat-area" class="chat-area"></div>
-  <div class="input-wrap"><div class="input-row">
+  <div class="input-wrap"><div id="dm-reply" class="g-reply" hidden></div><div class="input-row">
     <button class="icon-btn attach-btn" onclick="$('dm-file').click()" aria-label="Kirim file"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48"/></svg></button>
     <input type="file" id="dm-file" style="display:none" onchange="kirimFileDM(this)">
+    <button class="icon-btn attach-btn" onclick="STK.open()" aria-label="Stiker"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3H6a3 3 0 0 0-3 3v12a3 3 0 0 0 3 3h8l7-7V6a3 3 0 0 0-3-3h-3z"/><path d="M14 21v-4a3 3 0 0 1 3-3h4"/><circle cx="9" cy="10" r="1"/><circle cx="15" cy="10" r="1"/></svg></button>
     <input type="text" id="dm-prompt" placeholder="Ketik pesan..." maxlength="500">
     <button class="icon-btn attach-btn" id="dm-mic" onclick="VN.start()" aria-label="Pesan suara"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v4"/></svg></button>
     <button class="send-btn" onclick="kirimDM()" aria-label="Kirim"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg></button>
   </div>
   <div id="vn-bar" class="vn-rec" style="display:none"><button class="icon-btn" onclick="VN.cancel()" aria-label="Batal"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg></button><i class="rec-dot"></i><b id="vn-time">0:00</b><span class="muted" style="flex:1">Merekam...</span><button class="send-btn" onclick="VN.send()" aria-label="Kirim"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg></button></div></div>
 </div>
+
+<div id="stk-ov" class="stk-ov" onclick="if(event.target===this)STK.close()"><div class="stk-sheet" id="stk-sheet"></div></div>
+<input type="file" id="stk-pick" style="display:none">
 
 <!-- MODEL -->
 <div id="model-screen" class="full-screen-overlay">
@@ -1964,7 +1999,7 @@ const AI_MODELS = [
 const MODEL_LABELS = ['Auto (Free)', 'Nemotron Ultra', 'Nemotron Lightning', 'North Mini Code', 'Nemotron Nano'];
 const STAFF = ['cs', 'owner', 'developer'];
 // Nama tampilan peran (nilai di database tetap member/admin/ceo/cs/owner/developer)
-const ROLE_LABEL = { member: 'CREW', admin: 'NOVA VIP', ceo: 'SUPERNOVA VVIP', cs: 'HELPER', owner: 'OWNER', developer: 'DEVELOPER' };
+const ROLE_LABEL = { member: 'CREW', admin: 'NEW VIP', ceo: 'ALL IN', cs: 'HELPER', owner: 'OWNER', developer: 'DEVELOPER', trial: 'COBA COBA' };
 function RN(r) { const k = String(r || '').toLowerCase(); return ROLE_LABEL[k] || k.toUpperCase(); }
 
 let supabaseClient = null;
@@ -1980,7 +2015,7 @@ let globalTimer = null, dmTimer = null, dmPeer = null;
 
 const $ = id => document.getElementById(id);
 function esc(s) { return String(s ?? '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;'); }
-function safeRole(r) { return ['developer','owner','cs','admin','ceo','member'].includes(r) ? r : 'member'; }
+function safeRole(r) { return ['developer','owner','cs','admin','ceo','trial','member'].includes(r) ? r : 'member'; }
 function avatarHTML(url, name, size) {
   const s = size || 44;
   const init = esc((name || '?').charAt(0).toUpperCase());
@@ -2045,6 +2080,12 @@ window.addEventListener('DOMContentLoaded', async () => {
     gSetReply(row.classList.contains('user') ? (currentUsername || 'Aku') : row.dataset.u, row.dataset.t || '');
   });
   $('dm-prompt').addEventListener('keydown', e => { if (e.key === 'Enter') kirimDM(); });
+  $('dm-chat-area').addEventListener('click', e => {
+    if (e.target.closest('video,audio,button,.file-card,.vn,.msg-img,a')) return;
+    if (window.getSelection && String(window.getSelection())) return;
+    const row = e.target.closest('.row'); if (!row) return;
+    dSetReply(row.classList.contains('user') ? (currentUsername || 'Aku') : (dmPeer ? dmPeer.name : ''), row.dataset.t || '');
+  });
   $('dm-search').addEventListener('keydown', e => { if (e.key === 'Enter') searchUser(); });
   $('login-pass').addEventListener('keydown', e => { if (e.key === 'Enter') login(); });
   $('reg-pass2').addEventListener('keydown', e => { if (e.key === 'Enter') register(); });
@@ -2092,7 +2133,7 @@ async function googleLink() {
 // Username dari sesi: akun lama pakai email username@syranx.com; akun Google memakai username di tabel profiles
 async function adoptSession(session) {
   currentUserId = session.user.id;
-  const em = session.user.email || '';
+  const em = session.user.email || ''; window.__em = em;
   if (/@syranx\.com$/i.test(em)) { currentUsername = em.split('@')[0]; await fetchUserProfile(); return true; }
   const { data } = await supabaseClient.from('profiles').select('username').eq('id', currentUserId).maybeSingle();
   if (data && data.username) { currentUsername = data.username; await fetchUserProfile(); return true; }
@@ -2102,67 +2143,55 @@ function pickUsername(suggest) {
   $('auth-screen').classList.remove('show'); hideLoading();
   let el = $('uname-screen'); if (el) el.remove();
   el = document.createElement('div'); el.id = 'uname-screen';
-  el.innerHTML = '<div class="un-box"><h3>Pilih username</h3><p>Akun Google kamu sudah terhubung. Pilih username untuk SYRANX (3-20 karakter: huruf kecil, angka, _ . -). Username ini yang dilihat orang lain.</p><input id="un-in" maxlength="20" autocomplete="off" autocapitalize="none" placeholder="username"><div class="un-err" id="un-err"></div><div class="un-row"><button class="ghost" id="un-out">Batal</button><button id="un-ok">Simpan</button></div></div>';
+  el.innerHTML = '<div class="un-box" style="max-height:92vh;overflow:auto"><h3>Lengkapi akunmu</h3><p>Akun Google terhubung. Buat username, password, dan pertanyaan rahasia (untuk lupa password). Password bisa dipakai masuk dengan email Google + password.</p>' +
+    '<input id="un-in" maxlength="20" autocomplete="off" autocapitalize="none" placeholder="Username (huruf kecil, angka, _ . -)">' +
+    '<div class="un-f"><input id="un-p1" type="password" placeholder="Password (min 6 karakter)" autocomplete="new-password"></div>' +
+    '<div class="un-f"><input id="un-p2" type="password" placeholder="Ulangi password" autocomplete="new-password"></div>' +
+    '<input id="un-q" maxlength="120" autocomplete="off" placeholder="Pertanyaan rahasia (mis. nama hewan pertamamu)">' +
+    '<input id="un-a" maxlength="80" autocomplete="off" placeholder="Jawaban rahasia">' +
+    '<div class="un-err" id="un-err"></div><div class="un-row"><button class="ghost" id="un-out">Batal</button><button id="un-ok">Simpan</button></div></div>';
   document.body.appendChild(el);
   const inp = $('un-in'); inp.value = suggest || '';
+  try { addEyes(['un-p1', 'un-p2']); } catch (e) {}
   $('un-out').onclick = async () => { try { await supabaseClient.auth.signOut(); } catch (e) {} location.reload(); };
   $('un-ok').onclick = async () => {
-    const u = inp.value.trim().toLowerCase(), er = $('un-err');
+    const u = inp.value.trim().toLowerCase(), p1 = $('un-p1').value, p2 = $('un-p2').value, q = $('un-q').value.trim(), a = $('un-a').value.trim(), er = $('un-err');
     if (!/^[a-z0-9_.-]{3,20}$/.test(u)) return er.textContent = 'Username 3-20 karakter: huruf kecil, angka, _ . -';
+    if (p1.length < 6) return er.textContent = 'Password minimal 6 karakter';
+    if (p1 !== p2) return er.textContent = 'Ulangi password tidak sama';
+    if (q.length < 3 || a.length < 2) return er.textContent = 'Isi pertanyaan dan jawaban rahasia';
     er.textContent = 'Memeriksa...';
     const ex = await supabaseClient.from('profiles').select('id').ilike('username', u).limit(1);
     if (ex.error) return er.textContent = 'Gagal memeriksa: ' + ex.error.message;
-    if (ex.data && ex.data.length) return er.textContent = 'Username sudah dipakai';
-    currentUsername = u; await createProfile(u);
+    if (ex.data && ex.data.length && ex.data[0].id !== currentUserId) return er.textContent = 'Username sudah dipakai';
+    er.textContent = 'Menyimpan...'; currentUsername = u; await createProfile(u);
     const chk = await supabaseClient.from('profiles').select('username').eq('id', currentUserId).maybeSingle();
-    if (!chk.data || chk.data.username !== u) { er.textContent = 'Gagal menyimpan username, coba lagi'; return; }
+    if (!chk.data || chk.data.username !== u) return er.textContent = 'Gagal menyimpan username, coba lagi';
+    const up = await supabaseClient.auth.updateUser({ password: p1 });
+    if (up.error) return er.textContent = 'Gagal menyimpan password: ' + up.error.message;
+    const rc = await RCV.save(q, a);
+    if (rc && rc.error) return er.textContent = 'Pertanyaan rahasia gagal disimpan: ' + rc.error;
     el.remove(); await fetchUserProfile(); await masukApp();
   };
 }
-function showRegister() { $('login-form').style.display = 'none'; $('register-form').style.display = 'block'; $('auth-error').textContent = ''; }
-function showLogin() { $('register-form').style.display = 'none'; $('login-form').style.display = 'block'; $('auth-error').textContent = ''; }
-function togglePass(id) { const el = $(id); el.type = el.type === 'password' ? 'text' : 'password'; }
-
-async function register() {
-  const u = $('reg-user').value.trim().toLowerCase(), p = $('reg-pass').value, p2 = $('reg-pass2').value, err = $('auth-error');
-  if (!u || !p) return err.textContent = 'Isi semua field';
-  if (!/^[a-z0-9_.-]{3,20}$/.test(u)) return err.textContent = 'Username 3-20 karakter: huruf, angka, _ . -';
-  if (p.length < 6) return err.textContent = 'Password min 6 karakter';
-  if (p !== p2) return err.textContent = 'Password tidak sama';
-  const rq = $('reg-q').value.trim(), ra = $('reg-a').value.trim();
-  if ((rq || ra) && (rq.length < 5 || ra.length < 3)) return err.textContent = 'Pertanyaan min 5 dan jawaban min 3 karakter (atau kosongkan keduanya)';
-  if (needCaptcha(err)) return;
-  showLoading('MEMBUAT AKUN...');
-  try {
-    const { data, error } = await supabaseClient.auth.signUp({ email: `${u}@syranx.com`, password: p, options: useCaptcha() });
-    if (error) throw error;
-    if (!data.session) { hideLoading(); err.textContent = 'Akun dibuat, tapi konfirmasi email aktif di Supabase. Matikan "Confirm email" di Auth > Providers > Email.'; return; }
-    currentUserId = data.user.id; currentUsername = u;
-    await createProfile(u);
-    if (rq && ra) { try { await RCV.save(rq, ra); } catch (e) {} }
-    const rc = ($('reg-code').value || '').trim();
-    if (rc) { try { const r = await supabaseClient.rpc('redeem_code', { p_code: rc }); if (r.error) showToast('Kode redeem: ' + r.error.message); else { await fetchUserProfile(); showToast('Kode dipakai, kamu sekarang ' + RN(r.data && r.data.role)); } } catch (e) {} }
-    hideLoading();
-    await masukApp();
-  } catch (e) {
-    hideLoading();
-    err.textContent = /already registered/i.test(e.message) ? 'Username sudah dipakai' : '' + e.message;
-  }
-}
-
-async function login() {
-  const u = $('login-user').value.trim().toLowerCase(), p = $('login-pass').value, err = $('auth-error');
-  if (!u || !p) return err.textContent = 'Isi semua field';
-  if (needCaptcha(err)) return;
-  showLoading('VERIFIKASI...');
-  try {
-    const { data, error } = await supabaseClient.auth.signInWithPassword({ email: `${u}@syranx.com`, password: p, options: useCaptcha() });
-    if (error) throw error;
-    currentUserId = data.user.id; currentUsername = u;
-    await fetchUserProfile();
-    hideLoading();
-    await masukApp();
-  } catch (e) { hideLoading(); err.textContent = 'Username atau password salah'; }
+// ganti username (akun Google/baru). Akun lama @syranx.com terkunci karena login memakai username itu.
+function renameUser() {
+  ACC.modal('<h3 style="color:var(--strong);margin-bottom:10px">Ganti username</h3><div class="qr-box"><input id="rn-in" class="glass-input" maxlength="20" autocapitalize="none" autocomplete="off" placeholder="Username baru" value="' + esc(currentUsername) + '"><p id="ac-msg" style="font-size:13px;min-height:18px"></p><div class="qr-acts"><button class="mini-btn" onclick="ACC.close()">Batal</button><button class="btn-primary" id="rn-ok">Simpan</button></div></div>');
+  $('rn-ok').onclick = async () => {
+    const u = $('rn-in').value.trim().toLowerCase();
+    if (u === currentUsername) return ACC.close();
+    if (!/^[a-z0-9_.-]{3,20}$/.test(u)) return ACC.msg('Username 3-20 karakter: huruf kecil, angka, _ . -');
+    ACC.msg('Memeriksa...', true);
+    const ex = await supabaseClient.from('profiles').select('id').ilike('username', u).limit(1);
+    if (ex.error) return ACC.msg('Gagal memeriksa: ' + ex.error.message);
+    if (ex.data && ex.data.length && ex.data[0].id !== currentUserId) return ACC.msg('Username sudah dipakai');
+    const up = await supabaseClient.from('profiles').update({ username: u }).eq('id', currentUserId);
+    if (up.error) return ACC.msg('Gagal: ' + up.error.message);
+    const chk = await supabaseClient.from('profiles').select('username').eq('id', currentUserId).maybeSingle();
+    if (!chk.data || chk.data.username !== u) return ACC.msg('Gagal mengganti username');
+    currentUsername = u; try { await MA.remember(); } catch (e) {}
+    showToast('Username diganti menjadi ' + u); setTimeout(() => location.reload(), 700);
+  };
 }
 
 // ================= RANK GAME =================
@@ -2199,6 +2228,26 @@ const GR = {
       if (b.k !== a.k) showToast('RANK NAIK! Sekarang ' + b.n + (b.tag ? ' - ' + b.tag : ''));
       else if (d.gained > 0) showToast('+' + d.gained + ' poin rank (' + b.n + ')');
     } catch (e) {}
+  },
+  async board() {
+    ACC.modal('<h3 style="color:var(--strong);margin-bottom:6px">Peringkat Rank Game</h3><p class="muted" style="font-size:12px;margin-bottom:8px">Memuat...</p><div id="gr-list"></div><div style="margin-top:12px"><button class="btn-primary" onclick="ACC.close()">TUTUP</button></div>');
+    const el = () => $('gr-list');
+    try {
+      const r = await supabaseClient.from('game_rank').select('user_id,pts,wins,games').order('pts', { ascending: false }).limit(20);
+      if (r.error) { el().innerHTML = '<p class="muted">Peringkat belum aktif (jalankan game_rank_setup.sql di Supabase).</p>'; return; }
+      const rows = (r.data || []).filter(x => x.pts > 0 || x.games > 0);
+      if (!rows.length) { el().innerHTML = '<p class="muted">Belum ada yang main. Jadilah yang pertama!</p>'; return; }
+      const ids = rows.map(x => x.user_id), pr = await supabaseClient.from('profiles').select('id,username').in('id', ids), nm = {};
+      ((pr && pr.data) || []).forEach(p => { nm[p.id] = p.username; });
+      let h = rows.map((x, i) => { const rk = this.rankOf(x.pts), me = x.user_id === currentUserId;
+        return '<div class="gr-lb' + (me ? ' me' : '') + '"><span class="gr-no n' + (i + 1) + '">' + (i + 1) + '</span>' + this.logo(rk, 28) + '<span class="gr-nm">' + esc(nm[x.user_id] || 'User') + '<small style="color:' + rk.c + '">' + rk.n + '</small></span><b>' + x.pts + '</b></div>'; }).join('');
+      if (!rows.find(x => x.user_id === currentUserId)) {
+        const mine = await this.fetch(currentUserId), mp = mine ? mine.pts : 0;
+        let pos = '-'; try { const c = await supabaseClient.from('game_rank').select('user_id', { count: 'exact', head: true }).gt('pts', mp); if (c && typeof c.count === 'number') pos = c.count + 1; } catch (e) {}
+        const rk = this.rankOf(mp); h += '<div class="gr-lb me" style="margin-top:8px"><span class="gr-no">' + pos + '</span>' + this.logo(rk, 28) + '<span class="gr-nm">Kamu<small style="color:' + rk.c + '">' + rk.n + '</small></span><b>' + mp + '</b></div>';
+      }
+      el().innerHTML = h; const p0 = el().previousElementSibling; if (p0) p0.textContent = 'Top 20 berdasarkan poin rank';
+    } catch (e) { if (el()) el().innerHTML = '<p class="muted">Gagal memuat peringkat</p>'; }
   },
   watch() {
     setInterval(() => {
@@ -2305,7 +2354,7 @@ function updateUIForRole() {
   badge.className = `role-badge role-${currentUserRole}`;
   const isMember = currentUserRole === 'member';
   const isStaff = STAFF.includes(currentUserRole);
-  const canTools = ['ceo', 'owner', 'developer', 'cs'].includes(currentUserRole);
+  const canTools = ['ceo', 'trial', 'owner', 'developer', 'cs'].includes(currentUserRole);
   $('menu-tools').style.display = canTools ? 'flex' : 'none';
   $('menu-games').style.display = canTools ? 'flex' : 'none';
   $('menu-upgrade').style.display = isMember ? 'flex' : 'none';
@@ -2372,8 +2421,8 @@ async function rolePromptCheck() {
     const done = () => { const e = $('rp-screen'); if (e) e.remove(); try { supabaseClient.rpc('ack_role_prompt'); } catch (x) {} };
     const el = document.createElement('div'); el.id = 'rp-screen'; el.className = 'rp-wrap';
     el.innerHTML = '<div class="rp-box"><h3>Pilih role baru</h3><p>Semua role sudah direset dan nama role diperbarui. Pilih role kamu:</p>' +
-      '<button class="rp-b" data-a="ceo"><b>SUPERNOVA (VVIP)</b><span>Semua fitur &amp; 5 model AI · Rp 5.000</span></button>' +
-      '<button class="rp-b" data-a="admin"><b>NOVA (VIP)</b><span>Chat global, DM &amp; 2 model AI · Rp 2.000</span></button>' +
+      '<button class="rp-b" data-a="ceo"><b>ALL IN (FULL AKSES)</b><span>Semua fitur &amp; 5 model AI · Rp 5.000</span></button>' +
+      '<button class="rp-b" data-a="admin"><b>NEW (VIP)</b><span>Chat global, DM &amp; 2 model AI · Rp 2.000</span></button>' +
       '<button class="rp-b" data-a="kode"><b>Punya kode redeem?</b><span>Tukar kodenya di sini</span></button>' +
       '<button class="rp-b ghost" data-a="crew">Lanjut sebagai CREW (gratis)</button></div>';
     document.body.appendChild(el);
@@ -2402,7 +2451,7 @@ const WA_STAFF = [
   { name: 'Staff 02', number: '6283131658423', rec: true },
   { name: 'Staff 03', number: '6285835521714' }
 ];
-const ROLE_INFO = { admin: { label: 'Nova VIP', price: 'Rp 2.000' }, ceo: { label: 'Supernova VVIP', price: 'Rp 5.000' } };
+const ROLE_INFO = { admin: { label: 'NEW VIP', price: 'Rp 2.000' }, ceo: { label: 'ALL IN', price: 'Rp 5.000' } };
 let waRole = 'admin';
 
 function setWaRole(r) {
@@ -3520,6 +3569,17 @@ function fileNode(m) {
       } catch (e) { showToast('Gagal mengunduh: ' + e.message); }
     };
   };
+  if (/^stk-/.test(name) && (type.startsWith('image/') || type.startsWith('video/'))) {
+    const box = document.createElement('div'); box.className = 'stk-box'; wrap.appendChild(box);
+    if (type.startsWith('image/')) { const im = document.createElement('img'); im.alt = 'stiker'; box.appendChild(im); getSignedUrl(m.file_path).then(u => { im.src = u; }).catch(asCard); }
+    else {
+      const v = document.createElement('video'); v.muted = true; v.loop = true; v.autoplay = true; v.playsInline = true; v.setAttribute('playsinline', ''); v.setAttribute('muted', ''); box.appendChild(v);
+      const sb = document.createElement('button'); sb.className = 'stk-snd'; sb.setAttribute('aria-label', 'Suara'); sb.innerHTML = STK.ico(false); box.appendChild(sb);
+      sb.onclick = ev => { ev.stopPropagation(); v.muted = !v.muted; sb.innerHTML = STK.ico(!v.muted); if (v.paused) v.play().catch(() => {}); };
+      getSignedUrl(m.file_path).then(u => { v.src = u; v.play().catch(() => {}); }).catch(asCard);
+    }
+    return wrap;
+  }
   if (type.startsWith('image/') && !type.includes('svg')) {
     const img = document.createElement('img'); img.className = 'msg-img'; img.alt = name; img.loading = 'lazy';
     wrap.appendChild(img);
@@ -3547,8 +3607,13 @@ function dmRow(m) {
   const row = document.createElement('div'); row.className = 'row ' + (me ? 'user' : 'other');
   const wrap = document.createElement('div'); wrap.className = 'bubble-wrap';
   const b = document.createElement('div'); b.className = 'bubble';
+  const p = gParse(m.text);
+  const isStk = !!m.file_path && /^stk-/.test(m.file_name || '') && !p.body;
+  if (isStk) b.classList.add('stk');
+  row.dataset.t = p.body ? p.body.slice(0, 60) : (m.file_path ? (/^stk-/.test(m.file_name || '') ? 'Stiker' : ((m.file_type || '').startsWith('image/') ? 'Foto' : (m.file_type || '').startsWith('video/') ? 'Video' : (m.file_type || '').startsWith('audio/') ? 'Suara' : 'File')) : '');
+  if (p.rn) { const q = document.createElement('div'); q.className = 'q-dm'; const qb = document.createElement('b'); qb.textContent = '\u21a9 ' + p.rn; const qs = document.createElement('span'); qs.textContent = p.rs; q.append(qb, qs); b.appendChild(q); }
   if (m.file_path) b.appendChild(fileNode(m));
-  if (m.text) { const t = document.createElement('div'); t.textContent = m.text; b.appendChild(t); }
+  if (p.body) { const t = document.createElement('div'); t.textContent = p.body; b.appendChild(t); }
   const tm = document.createElement('div'); tm.className = 'msg-time'; tm.textContent = hhmm(m.created_at); b.appendChild(tm);
   if (me) { const k = document.createElement('span'); k.className = 'msg-tick' + (m.read_at ? ' read' : ''); k.dataset.tick = m.id; k.textContent = m.read_at ? '\u2713\u2713' : '\u2713'; tm.appendChild(k); }
   wrap.appendChild(b); row.appendChild(wrap);
@@ -3568,7 +3633,7 @@ function startDM(id, name, avatar, role) {
   loadDM(true);
   clearInterval(dmTimer); dmTimer = setInterval(() => { if (!document.hidden) loadDM(false); }, prefs.saver ? 10000 : 5000);
 }
-function closeDMRoom() { try { VN.cancel(); } catch (e) {} clearInterval(dmTimer); dmPeer = null; closeOverlay('dm-chat-screen'); }
+function closeDMRoom() { try { VN.cancel(); } catch (e) {} dClearReply(); try { STK.close(); } catch (e) {} clearInterval(dmTimer); dmPeer = null; closeOverlay('dm-chat-screen'); }
 
 async function loadDM(scroll) {
   if (!dmPeer) return;
@@ -3591,12 +3656,17 @@ async function loadDM(scroll) {
   if (added && (scroll || nearBottom)) area.scrollTop = area.scrollHeight;
 }
 
+var DREPLY = null;
+function dPrefix(rp) { return rp ? '\u27e6r:' + rp.n + ':' + rp.s + '\u27e7\n' : ''; }
+function dSetReply(name, snip) { DREPLY = { n: String(name || '').replace(/[⟦⟧\n:]+/g, ' ').slice(0, 24), s: String(snip || '').replace(/[⟦⟧\n:]+/g, ' ').slice(0, 60) }; const r = $('dm-reply'); r.hidden = false; r.innerHTML = '<div><b></b><span></span></div><button aria-label="Batal balas">&times;</button>'; r.querySelector('b').textContent = 'Membalas ' + DREPLY.n; r.querySelector('span').textContent = DREPLY.s || '...'; r.querySelector('button').onclick = dClearReply; $('dm-prompt').focus(); }
+function dClearReply() { DREPLY = null; const r = $('dm-reply'); if (r) { r.hidden = true; r.innerHTML = ''; } }
 async function kirimDM() {
   if (!dmPeer) return;
   const input = $('dm-prompt'); const text = input.value.trim();
   if (!text) return; input.value = '';
-  const { error } = await supabaseClient.from('direct_messages').insert([{ sender_id: currentUserId, receiver_id: dmPeer.id, sender_name: currentUsername, text }]);
-  if (error) { showToast('Gagal kirim: ' + error.message); input.value = text; return; }
+  const rp = DREPLY; dClearReply();
+  const { error } = await supabaseClient.from('direct_messages').insert([{ sender_id: currentUserId, receiver_id: dmPeer.id, sender_name: currentUsername, text: dPrefix(rp) + text }]);
+  if (error) { showToast('Gagal kirim: ' + error.message); input.value = text; if (rp) dSetReply(rp.n, rp.s); return; }
   Push.notify(dmPeer.id);
   loadDM(true);
 }
@@ -3604,20 +3674,171 @@ async function kirimFileDM(input) {
   const file = input.files && input.files[0]; input.value = '';
   if (!file || !dmPeer) return;
   if (file.size > 25 * 1024 * 1024) return showToast('Ukuran file maksimal 25 MB');
-  const peer = dmPeer, caption = $('dm-prompt').value.trim();
+  const peer = dmPeer, caption = $('dm-prompt').value.trim(), rp = DREPLY; dClearReply();
   showLoading('MENGIRIM FILE...');
   try {
     const safe = (file.name.replace(/[^\w.\-]+/g, '_') || 'file').slice(-80);
     const path = `${currentUserId}/${peer.id}/${Date.now()}-${safe}`;
     const up = await supabaseClient.storage.from('dm-files').upload(path, file, { contentType: file.type || 'application/octet-stream', upsert: false });
     if (up.error) throw up.error;
-    const ins = await supabaseClient.from('direct_messages').insert([{ sender_id: currentUserId, receiver_id: peer.id, sender_name: currentUsername, text: caption || null, file_path: path, file_name: file.name, file_type: file.type || 'application/octet-stream', file_size: file.size }]);
+    const ins = await supabaseClient.from('direct_messages').insert([{ sender_id: currentUserId, receiver_id: peer.id, sender_name: currentUsername, text: (dPrefix(rp) + caption) || null, file_path: path, file_name: file.name, file_type: file.type || 'application/octet-stream', file_size: file.size }]);
     if (ins.error) throw ins.error;
     Push.notify(peer.id);
     if (dmPeer && dmPeer.id === peer.id) { $('dm-prompt').value = ''; loadDM(true); }
   } catch (e) { showToast('Gagal kirim file: ' + (e.message || e)); }
   hideLoading();
 }
+
+
+// ================= STIKER =================
+const STK = (() => {
+  const EMO = ['😂','😍','🥺','😎','🔥','👍','❤️','😭','🤣','😡','🙏','🎉','💀','🤔','😴','🥳'];
+  let db = null, items = [], urls = [], maker = null;
+  const ico = on => on ? '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/></svg>' : '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>';
+  function idb() {
+    return new Promise((res, rej) => {
+      if (db) return res(db);
+      if (!window.indexedDB) return rej(new Error('Penyimpanan tidak didukung'));
+      const r = indexedDB.open('syranx_stk', 1);
+      r.onupgradeneeded = () => r.result.createObjectStore('s', { keyPath: 'id' });
+      r.onsuccess = () => { db = r.result; res(db); }; r.onerror = () => rej(r.error);
+    });
+  }
+  async function all() { try { const d = await idb(); return await new Promise((res, rej) => { const q = d.transaction('s').objectStore('s').getAll(); q.onsuccess = () => res((q.result || []).filter(x => x.uid === currentUserId).sort((a, b) => b.ts - a.ts)); q.onerror = () => rej(q.error); }); } catch (e) { return []; } }
+  async function put(o) { const d = await idb(); return new Promise((res, rej) => { const q = d.transaction('s', 'readwrite').objectStore('s').put(o); q.onsuccess = () => res(); q.onerror = () => rej(q.error); }); }
+  async function del(id) { const d = await idb(); return new Promise((res, rej) => { const q = d.transaction('s', 'readwrite').objectStore('s').delete(id); q.onsuccess = () => res(); q.onerror = () => rej(q.error); }); }
+  const ov = () => $('stk-ov'), sh = () => $('stk-sheet');
+  function revoke() { urls.forEach(u => URL.revokeObjectURL(u)); urls = []; }
+  function close() { revoke(); stopMaker(); ov().classList.remove('show'); }
+  async function open() {
+    if (!dmPeer) return;
+    revoke(); items = await all();
+    const el = sh(); el.innerHTML = '';
+    const h = document.createElement('h3'); h.innerHTML = '<span>Stiker</span>'; const x = document.createElement('button'); x.textContent = '×'; x.style.cssText = 'border:2px solid #0b1020;border-radius:10px;background:#fff;width:30px;height:30px;font-size:18px;padding:0'; x.onclick = close; h.appendChild(x); el.appendChild(h);
+    const bt = document.createElement('div'); bt.className = 'stk-btns';
+    bt.innerHTML = '<button data-k="img">+ Dari Foto</button><button data-k="vid">+ Dari Video</button>';
+    bt.querySelectorAll('button').forEach(b => b.onclick = () => pick(b.dataset.k)); el.appendChild(bt);
+    if (items.length) {
+      const t = document.createElement('div'); t.style.cssText = 'font-size:12px;font-weight:700;margin:2px 0 6px'; t.textContent = 'Stikerku (tahan lama = hapus)'; el.appendChild(t);
+      const g = document.createElement('div'); g.className = 'stk-grid';
+      items.forEach(it => {
+        const b = document.createElement('button'); b.className = 'stk-it'; const u = URL.createObjectURL(it.blob); urls.push(u);
+        if (it.kind === 'vid') { const v = document.createElement('video'); v.src = u; v.muted = true; v.loop = true; v.autoplay = true; v.playsInline = true; b.appendChild(v); v.play().catch(() => {}); }
+        else { const im = document.createElement('img'); im.src = u; b.appendChild(im); }
+        let lp = 0, long = false;
+        b.onpointerdown = () => { long = false; lp = setTimeout(async () => { long = true; if (confirm('Hapus stiker ini?')) { await del(it.id); open(); } }, 650); };
+        b.onpointerup = b.onpointerleave = () => clearTimeout(lp);
+        b.onclick = () => { if (!long) { close(); send(it.blob, it.kind); } };
+        g.appendChild(b);
+      });
+      el.appendChild(g);
+    }
+    const t2 = document.createElement('div'); t2.style.cssText = 'font-size:12px;font-weight:700;margin:2px 0 6px'; t2.textContent = 'Stiker emoji'; el.appendChild(t2);
+    const g2 = document.createElement('div'); g2.className = 'stk-grid';
+    EMO.forEach(e => { const b = document.createElement('button'); b.className = 'stk-it'; b.textContent = e; b.onclick = async () => { close(); const bl = await emojiBlob(e); if (bl) send(bl, 'img'); }; g2.appendChild(b); });
+    el.appendChild(g2);
+    ov().classList.add('show');
+  }
+  function toBlob(c, type, q) { return new Promise(r => c.toBlob(b => r(b), type, q)); }
+  async function emojiBlob(e) {
+    const c = document.createElement('canvas'); c.width = c.height = 512; const x = c.getContext('2d');
+    x.font = '400px "Apple Color Emoji","Noto Color Emoji","Segoe UI Emoji",sans-serif'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText(e, 256, 280);
+    return toBlob(c, 'image/webp', .9);
+  }
+  function pick(kind) {
+    const inp = $('stk-pick'); inp.accept = kind === 'vid' ? 'video/*' : 'image/*';
+    inp.onchange = () => { const f = inp.files && inp.files[0]; inp.value = ''; if (f) edit(f, kind); };
+    inp.click();
+  }
+  function draw(c, src, w, h, fit) {
+    const x = c.getContext('2d'), S = c.width; x.clearRect(0, 0, S, S);
+    const k = fit === 'cover' ? Math.max(S / w, S / h) : Math.min(S / w, S / h);
+    x.drawImage(src, (S - w * k) / 2, (S - h * k) / 2, w * k, h * k);
+  }
+  function stopMaker() { if (maker && maker.stop) maker.stop(); maker = null; }
+  async function edit(file, kind) {
+    stopMaker(); revoke();
+    const el = sh(); el.innerHTML = '';
+    const h = document.createElement('h3'); h.innerHTML = '<span>Buat stiker ' + (kind === 'vid' ? 'video' : 'foto') + '</span>'; const x = document.createElement('button'); x.textContent = '×'; x.style.cssText = 'border:2px solid #0b1020;border-radius:10px;background:#fff;width:30px;height:30px;font-size:18px;padding:0'; x.onclick = close; h.appendChild(x); el.appendChild(h);
+    const pv = document.createElement('div'); pv.className = 'stk-prev'; const c = document.createElement('canvas'); c.width = c.height = 512; pv.appendChild(c); el.appendChild(pv);
+    const fr = document.createElement('div'); fr.className = 'stk-row'; fr.innerHTML = '<span>Bentuk:</span><label><input type="radio" name="stkfit" value="cover" checked> Penuh (potong)</label><label><input type="radio" name="stkfit" value="contain"> Pas</label>'; el.appendChild(fr);
+    const fit = () => (el.querySelector('input[name=stkfit]:checked') || {}).value || 'cover';
+    const src = URL.createObjectURL(file); urls.push(src);
+    const ok = document.createElement('button'); ok.className = 'pri'; ok.textContent = 'Simpan & Kirim';
+    if (kind === 'img') {
+      const im = new Image();
+      im.onload = () => { const rd = () => draw(c, im, im.naturalWidth, im.naturalHeight, fit()); rd(); fr.addEventListener('change', rd); };
+      im.onerror = () => { showToast('Gambar tidak valid'); close(); }; im.src = src;
+      ok.onclick = async () => { const bl = await toBlob(c, 'image/webp', .9); if (!bl) return showToast('Gagal membuat stiker'); await keep(bl, 'img'); close(); send(bl, 'img'); };
+      el.appendChild(ok); return;
+    }
+    const v = document.createElement('video'); v.src = src; v.muted = true; v.loop = false; v.playsInline = true; v.preload = 'auto';
+    let start = 0, len = 6, raf = 0, live = true;
+    const loop = () => { if (!live) return; if (v.videoWidth) draw(c, v, v.videoWidth, v.videoHeight, fit()); if (v.currentTime >= start + len || v.ended) { v.currentTime = start; v.play().catch(() => {}); } raf = requestAnimationFrame(loop); };
+    maker = { stop() { live = false; cancelAnimationFrame(raf); try { v.pause(); } catch (e) {} } };
+    const info = document.createElement('div'); info.className = 'stk-row';
+    const rg = document.createElement('input'); rg.type = 'range'; rg.min = 0; rg.max = 0; rg.step = .1; rg.value = 0;
+    info.innerHTML = '<span id="stk-st">Mulai: 0s</span>'; info.appendChild(rg); el.appendChild(info);
+    const note = document.createElement('div'); note.style.cssText = 'font-size:11px;opacity:.7;margin-bottom:8px'; note.textContent = 'Maksimal 6 detik. Suara video ikut tersimpan; penerima bisa menyalakannya lewat ikon speaker.'; el.appendChild(note);
+    v.onloadedmetadata = () => {
+      const d = v.duration || 6; len = Math.min(6, d); rg.max = Math.max(0, d - len).toFixed(1);
+      rg.oninput = () => { start = +rg.value; $('stk-st').textContent = 'Mulai: ' + start.toFixed(1) + 's'; v.currentTime = start; };
+      v.play().catch(() => {}); loop();
+    };
+    v.onerror = () => { showToast('Video tidak didukung'); close(); };
+    ok.onclick = async () => {
+      ok.disabled = true; live = false; cancelAnimationFrame(raf); v.pause();
+      try { showLoading('MEMBUAT STIKER VIDEO...'); const bl = await rec(v, start, len, fit()); hideLoading(); await keep(bl, 'vid'); close(); send(bl, 'vid'); }
+      catch (e) { hideLoading(); ok.disabled = false; showToast('Gagal: ' + (e.message || e)); live = true; v.play().catch(() => {}); loop(); }
+    };
+    el.appendChild(ok);
+  }
+  async function rec(v, start, len, fit) {
+    if (!window.MediaRecorder) throw new Error('Perekam tidak didukung di browser ini');
+    const c = document.createElement('canvas'); c.width = c.height = 360;
+    const vs = c.captureStream(24);
+    let ac = null;
+    try {
+      const AC = window.AudioContext || window.webkitAudioContext; ac = new AC();
+      const sr = ac.createMediaElementSource(v), dst = ac.createMediaStreamDestination(); sr.connect(dst);
+      dst.stream.getAudioTracks().forEach(t => vs.addTrack(t)); if (ac.state === 'suspended') await ac.resume();
+    } catch (e) { ac = null; }
+    const types = ['video/webm;codecs=vp9,opus', 'video/webm;codecs=vp8,opus', 'video/webm', 'video/mp4'];
+    const mt = types.find(t => MediaRecorder.isTypeSupported(t)) || '';
+    const mr = new MediaRecorder(vs, Object.assign({ videoBitsPerSecond: 600000 }, mt ? { mimeType: mt } : {}));
+    const chunks = []; mr.ondataavailable = e => { if (e.data && e.data.size) chunks.push(e.data); };
+    const done = new Promise(r => { mr.onstop = r; });
+    v.muted = false; v.currentTime = start; await new Promise(r => { v.onseeked = r; setTimeout(r, 800); });
+    mr.start(250); await v.play();
+    let stop = false; const t0 = performance.now();
+    await new Promise(res => { const step = () => { if (v.videoWidth) draw(c, v, v.videoWidth, v.videoHeight, fit); if (stop || performance.now() - t0 >= len * 1000 || v.ended) { res(); return; } requestAnimationFrame(step); }; step(); });
+    v.pause(); mr.stop(); await done; try { ac && ac.close(); } catch (e) {}
+    const type = (mr.mimeType || mt || 'video/webm').split(';')[0];
+    const bl = new Blob(chunks, { type }); if (!bl.size) throw new Error('Rekaman kosong');
+    return bl;
+  }
+  async function keep(blob, kind) { try { await put({ id: currentUserId + ':' + Date.now(), uid: currentUserId, ts: Date.now(), kind, blob }); } catch (e) {} }
+  async function send(blob, kind) {
+    if (!dmPeer) return;
+    const peer = dmPeer, rp = DREPLY; dClearReply();
+    const type = (blob.type || (kind === 'vid' ? 'video/webm' : 'image/webp')).split(';')[0];
+    const ext = type.includes('mp4') ? 'mp4' : type.includes('webm') ? 'webm' : type.includes('png') ? 'png' : 'webp';
+    const name = 'stk-' + Date.now() + '.' + ext;
+    if (blob.size > 5 * 1024 * 1024) return showToast('Stiker terlalu besar (maks 5 MB)');
+    showLoading('MENGIRIM STIKER...');
+    try {
+      const path = `${currentUserId}/${peer.id}/${Date.now()}-${name}`;
+      const up = await supabaseClient.storage.from('dm-files').upload(path, blob, { contentType: type, upsert: false });
+      if (up.error) throw up.error;
+      const ins = await supabaseClient.from('direct_messages').insert([{ sender_id: currentUserId, receiver_id: peer.id, sender_name: currentUsername, text: dPrefix(rp) || null, file_path: path, file_name: name, file_type: type, file_size: blob.size }]);
+      if (ins.error) throw ins.error;
+      Push.notify(peer.id);
+      if (dmPeer && dmPeer.id === peer.id) loadDM(true);
+    } catch (e) { showToast('Gagal kirim stiker: ' + (e.message || e)); }
+    hideLoading();
+  }
+  return { open, close, ico, _send: send, _edit: edit };
+})();
 
 // ---------- telepon suara (WebRTC) ----------
 const Call = (() => {
@@ -4517,7 +4738,7 @@ function profileHTML(p, editable) {
     <div class="prof-body">
       <div class="prof-sec">Bio</div>
       <div id="prof-bio" class="prof-bio">${bio}</div>
-      ${editable ? '<div class="prof-acts"><button class="mini-btn" onclick="editBio()">Edit bio</button><button class="mini-btn" onclick="RDM.open()">Tukar kode</button><button class="mini-btn" onclick="$(\'avatar-file\').click()">Ganti foto profil</button><button class="mini-btn" onclick="$(\'banner-file\').click()">Banner sendiri</button><button class="mini-btn" onclick="openPresets()">Bawaan &amp; rekomendasi</button>' + (bnOwn(p) ? '<button class="mini-btn" onclick="publishBanner()">Publikasikan banner</button>' : '') + '</div>' : ''}
+      ${editable ? '<div class="prof-acts"><button class="mini-btn" onclick="editBio()">Edit bio</button>' + (!/@syranx\.com$/i.test(window.__em || '') ? '<button class="mini-btn" onclick="renameUser()">Ganti username</button>' : '') + '<button class="mini-btn" onclick="RDM.open()">Tukar kode</button><button class="mini-btn" onclick="$(\'avatar-file\').click()">Ganti foto profil</button><button class="mini-btn" onclick="$(\'banner-file\').click()">Banner sendiri</button><button class="mini-btn" onclick="openPresets()">Bawaan &amp; rekomendasi</button>' + (bnOwn(p) ? '<button class="mini-btn" onclick="publishBanner()">Publikasikan banner</button>' : '') + '</div>' : ''}
       ${hasSound(p) ? '<p class="muted" style="font-size:12px;margin:-6px 0 12px">Ketuk banner untuk menyalakan atau mematikan suara.</p>' : ''}
       <div class="prof-sec">Informasi</div>
       ${p.public_id ? `<div class="prof-row"><span>ID</span><b style="cursor:pointer" onclick="navigator.clipboard&&navigator.clipboard.writeText('${esc(p.public_id)}');showToast('ID disalin')">${esc(p.public_id)}</b></div>` : ''}
@@ -4525,6 +4746,7 @@ function profileHTML(p, editable) {
       <div class="prof-row"><span>Role</span><b>${RN(rl)}</b></div>
       <div class="prof-sec">Rank game</div>
       <div class="prof-rank" data-uid="${esc(p.id)}"><small class="muted">Memuat rank...</small></div>
+      <button class="mini-btn" style="margin-top:8px" onclick="GR.board()">Lihat peringkat</button>
       <div class="prof-row"><span>Status akun</span><b>${verified ? 'Terverifikasi' + VCHK : 'Standar'}</b></div>
       ${editable && currentUserRole !== 'member' ? `<div class="prof-row"><span>Kontak tersimpan</span><b>${myContacts.size}</b></div>` : ''}
       ${p.__nocols ? '<p class="muted" style="font-size:11px;margin-top:10px">Bio dan banner belum aktif: jalankan SQL profil di Supabase.</p>' : ''}
@@ -5717,7 +5939,7 @@ const RCV = {
 // ---------- tukar kode redeem ----------
 const RDM = {
   msg(t, ok) { const m = $('rd-msg'); if (m) { m.textContent = t; m.style.color = ok ? '#2e9d4e' : '#e5483d'; } },
-  open() { ACC.modal('<h3 style="color:var(--strong);margin-bottom:10px">Tukar kode</h3><div class="qr-box"><p style="font-size:13px">Masukkan kode dari developer untuk mendapat peran khusus (misalnya Supernova).</p><input id="rd-c" class="glass-input" placeholder="Kode, mis. SYX-AB12-CD34" autocomplete="off" autocapitalize="characters" maxlength="32"><p id="rd-msg" style="font-size:13px;min-height:18px"></p><div class="qr-acts"><button class="mini-btn" onclick="ACC.close()">Batal</button><button class="btn-primary" onclick="RDM.go()">Tukar</button></div></div>'); },
+  open() { ACC.modal('<h3 style="color:var(--strong);margin-bottom:10px">Tukar kode</h3><div class="qr-box"><p style="font-size:13px">Masukkan kode dari developer untuk mendapat peran khusus (misalnya ALL IN).</p><input id="rd-c" class="glass-input" placeholder="Kode, mis. SYX-AB12-CD34" autocomplete="off" autocapitalize="characters" maxlength="32"><p id="rd-msg" style="font-size:13px;min-height:18px"></p><div class="qr-acts"><button class="mini-btn" onclick="ACC.close()">Batal</button><button class="btn-primary" onclick="RDM.go()">Tukar</button></div></div>'); },
   async go() {
     const c = ($('rd-c').value || '').trim(); if (!c) return this.msg('Isi kodenya'); this.msg('Memeriksa...', true);
     const r = await supabaseClient.rpc('redeem_code', { p_code: c });
@@ -6464,8 +6686,8 @@ var CHB = (() => {
     });
   }
   function renderKode() {
-    $('ch-t').textContent = 'Kode redeem'; $('ch-note').textContent = 'Buat kode untuk memberi peran (mis. Supernova) ke user. Isi Jumlah kode = 5 lalu 5 kode acak dibuat sekaligus. Waktu dalam hari + jam:menit, atau permanen.';
-    $('ch-body').innerHTML = '<div class="ch-row"><b>Peran</b><select id="ch-kr"><option value="ceo">Supernova VVIP (ceo)</option><option value="admin">Nova VIP (admin)</option><option value="cs">Support (cs)</option><option value="owner">Owner</option></select></div>' +
+    $('ch-t').textContent = 'Kode redeem'; $('ch-note').textContent = 'Buat kode untuk memberi peran (mis. ALL IN) ke user. Isi Jumlah kode = 5 lalu 5 kode acak dibuat sekaligus. Waktu dalam hari + jam:menit, atau permanen.';
+    $('ch-body').innerHTML = '<div class="ch-row"><b>Peran</b><select id="ch-kr"><option value="ceo">ALL IN (ceo)</option><option value="admin">NEW VIP (admin)</option><option value="cs">Support (cs)</option><option value="owner">Owner</option></select></div>' +
       '<div class="ch-row"><b>Jumlah kode</b><input id="ch-kn" type="number" min="1" max="50" value="1" style="width:64px"> kode</div>' +
       durRow('Lama peran', 'r', 30, 0, 0) + durRow('Kode berlaku', 'e', 7, 0, 0) +
       '<div class="ch-row"><b>Kuota / kode</b><input id="ch-ku" type="number" min="1" value="1" style="width:64px"> orang</div>' +
